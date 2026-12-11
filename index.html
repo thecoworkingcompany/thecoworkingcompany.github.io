@@ -1794,7 +1794,7 @@ footer{position:relative;overflow:hidden}
         cvs.tabIndex=0;cvs.setAttribute("aria-label",old.getAttribute("aria-label"));old.id="pl3d-old";cvs.id="pl3d";
         var renderer;try{renderer=new T.WebGLRenderer({canvas:cvs,antialias:true,alpha:true,preserveDrawingBuffer:true})}catch(e){old.id="pl3d";return}
         old.parentNode.insertBefore(cvs,old);old.style.display="none";
-        renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+        renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=0.95;
         renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
         var scene=new T.Scene(),pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnv(),0.04).texture;scene.environmentIntensity=0.55;
         var camera=new T.PerspectiveCamera(40,1.5,10,20000);
@@ -1886,7 +1886,7 @@ footer{position:relative;overflow:hidden}
         function place(){
           var r=cvs.getBoundingClientRect();if(!r.width)return false;var dp=Math.min(2,window.devicePixelRatio||1);
           renderer.setPixelRatio(dp);var w=Math.round(r.width),h=Math.round(r.height);if(cvs.width!==Math.round(w*dp)||cvs.height!==Math.round(h*dp))renderer.setSize(w,h,false);
-          camera.aspect=w/h;camera.fov=2*Math.atan((h/2)/(w*0.9))*180/Math.PI;camera.updateProjectionMatrix();
+          camera.aspect=w/h;camera.fov=2*Math.atan((h/2)/(w*1.2))*180/Math.PI;camera.updateProjectionMatrix();
           var cp=Math.cos(cam.pitch),ex=cam.tx+cam.dist*cp*Math.cos(cam.yaw),ey=cam.ty+cam.dist*cp*Math.sin(cam.yaw),ez=cam.dist*Math.sin(cam.pitch);
           camera.position.set(ex,ez,ey);camera.lookAt(cam.tx,60,cam.ty);
           // dollhouse cut-away: hide the walls between the camera and the room
@@ -1910,6 +1910,8 @@ footer{position:relative;overflow:hidden}
         cvs.addEventListener("pointerup",upGL);cvs.addEventListener("pointercancel",upGL);
         cvs.addEventListener("wheel",function(e){e.preventDefault();cam.dist=Math.max(700,Math.min(3200,cam.dist*(1+e.deltaY*0.0012)));draw()},{passive:false});
         cvs.addEventListener("keydown",function(e){old.dispatchEvent(new KeyboardEvent("keydown",{key:e.key}));if(/^Arrow|^[+=-]$/.test(e.key))e.preventDefault()});
+        cam.yaw=0.95;cam.pitch=0.62;cam.dist=1700;
+        document.getElementById("plReset").addEventListener("click",function(){cam.yaw=0.95;cam.pitch=0.62;cam.dist=1700;draw()});
         GL={draw:draw};
         // realistic thumbnails for the furniture palette
         try{
