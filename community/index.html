@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The CoCo Community · The Coworking Company</title>
+<meta name="description" content="The CoCo Community: the members-only space where The Coworking Company's members share posts, stories, wins and polls.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#0F0D0C;--cd:#1A1715;--ln:#2E2925;--tx:#F5EDE1;--mu:#A99B8C;--ru:#E0703C;--te:#6FC1DD;--sg:#8FD1A8;--cr:#F5EDE1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bk);color:var(--tx);font-family:'Bricolage Grotesque',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ru)}button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit}
+.top{position:sticky;top:0;z-index:20;background:rgba(15,13,12,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.top .in{max-width:1360px;margin:0 auto;padding:12px 28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--tx)}
+.brand h1{margin:0;font-weight:800;font-size:28px;line-height:1;letter-spacing:-.02em;color:#FFF6EC}
+.brand h1 i{font-style:normal;color:var(--ru)}
+.brand small{display:block;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.16em;color:#CDBFAF}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--ln);background:transparent;color:var(--tx);border-radius:99px;padding:10px 16px;font-weight:800;font-size:13px;letter-spacing:.06em;transition:.18s}
+.tab:hover{border-color:var(--mu)}
+.tab[aria-pressed=true]{background:var(--cr);color:var(--bk);border-color:var(--cr)}
+.me{display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;font-size:14px}
+.ghost{background:none;border:1px solid var(--ln);color:var(--mu);border-radius:99px;padding:8px 14px;font-weight:600;font-size:13px}
+.layout{max-width:1360px;margin:0 auto;padding:24px 28px 80px;display:grid;grid-template-columns:260px minmax(0,1fr) 320px;gap:26px;align-items:start}
+@media(max-width:1180px){.layout{grid-template-columns:minmax(0,1fr) 300px}.left{display:none}}
+@media(max-width:860px){.layout{grid-template-columns:1fr;padding:16px}.right{order:-1}.top .in{padding:10px 16px}.tabs{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}}
+.side{display:flex;flex-direction:column;gap:16px;position:sticky;top:96px}
+@media(max-width:860px){.side{position:static}}
+.box{background:var(--cd);border:1px solid var(--ln);border-radius:22px;padding:18px}
+.k{margin:0 0 12px;font-size:12px;letter-spacing:.16em;color:var(--mu);font-weight:700}
+.legend span{display:flex;gap:10px;align-items:center;font-weight:700;padding:5px 0}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.st{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;flex:none;color:var(--tx);font-size:12px;font-weight:600}
+.st .ring{width:72px;height:72px;border-radius:50%;padding:3px;background:conic-gradient(var(--ru),#F2B37A,var(--ru))}
+.st .ring img,.st .ring span{display:block;width:100%;height:100%;border-radius:50%;border:3px solid var(--bk);object-fit:cover;background:var(--ln)}
+.st.add .ring{background:none;border:2px dashed var(--mu);display:grid;place-items:center;font-size:30px;color:var(--mu)}
+.composer{background:var(--cd);border:1px solid var(--ln);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode{border:0;background:#2E2925;color:var(--cr);border-radius:99px;padding:8px 14px;font-weight:700;font-size:13px}
+.mode[aria-pressed=true]{background:var(--ru);color:var(--bk)}
+.field{width:100%;background:var(--bk);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;color:var(--tx);font-size:16px;outline:none;transition:border-color .15s}
+.field:focus{border-color:var(--ru)}
+textarea.field{min-height:92px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.wchip{border:1px solid var(--ln);background:transparent;border-radius:99px;padding:7px 12px;font-weight:800;font-size:12px;letter-spacing:.05em}
+.wchip[aria-pressed=true]{background:var(--cr);color:var(--bk)!important;border-color:var(--cr)}
+.btn{background:var(--ru);color:var(--bk);border:0;border-radius:99px;padding:12px 22px;font-weight:800;font-size:15px;transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.5;transform:none}
+.attach{border:1px dashed var(--mu);background:none;color:var(--tx);border-radius:99px;padding:9px 14px;font-weight:600;font-size:13px}
+.preview{max-height:260px;border-radius:16px;object-fit:cover;width:100%}
+.feed{display:flex;flex-direction:column;gap:18px;margin-top:18px}
+.post{background:var(--cd);border:1px solid var(--ln);border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:14px;animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ph{display:flex;align-items:center;gap:12px}
+.ph .nm{margin:0;font-weight:800;font-size:16px}
+.ph .mt{margin:2px 0 0;font-size:13px;color:var(--mu)}
+.wtag{color:var(--bk);font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.more{margin-left:auto;background:none;border:0;color:var(--mu);font-size:22px;padding:4px 8px;border-radius:10px}
+.more:hover{background:var(--ln)}
+.body{margin:0;font-size:16px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
+.pimg{width:100%;max-height:560px;object-fit:cover;border-radius:20px;background:var(--ln);cursor:zoom-in}
+.win{border-radius:20px;padding:26px;color:var(--bk)}
+.win span{font-size:12px;font-weight:800;letter-spacing:.2em}.win b{display:block;font-size:48px;line-height:.95;letter-spacing:-.03em;margin-top:6px}
+.stars{font-size:24px;letter-spacing:3px;color:var(--ru)}.stars i{font-style:normal;color:var(--ln)}
+.opt{position:relative;overflow:hidden;width:100%;text-align:left;background:var(--bk);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;color:var(--tx);font-weight:700;font-size:15px;display:flex;justify-content:space-between;margin-bottom:8px;transition:border-color .15s}
+.opt:hover{border-color:var(--mu)}.opt.on{border-color:var(--ru)}
+.opt .bar{position:absolute;left:0;top:0;bottom:0;background:rgba(224,112,60,.32);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.opt span{position:relative}
+.reacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.re{display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--ln);border-radius:99px;padding:7px 13px;color:var(--tx);font-weight:700;font-size:13px;transition:.15s}
+.re:hover{border-color:var(--mu)}.re.on{color:var(--bk)}
+.re.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.18)}}
+.cmts p{margin:0 0 6px;font-size:14px;line-height:1.45;color:#D9CFC3}.cmts b{color:var(--tx)}
+.cin{display:flex;gap:10px;align-items:center}
+.cin input{flex:1;background:var(--bk);border:1px solid var(--ln);border-radius:99px;padding:12px 16px;color:var(--tx);font-size:14px;outline:none}
+.cin input:focus{border-color:var(--ru)}
+.send{width:44px;height:44px;border-radius:50%;border:0;background:var(--ru);display:grid;place-items:center;flex:none}
+.live{border-radius:22px;min-height:270px;position:relative;overflow:hidden;background:url(/assets/gz-cafe.jpg) center/cover}
+.live::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,12,.05),rgba(15,13,12,.92))}
+.live div{position:absolute;left:18px;right:18px;bottom:18px;z-index:1}
+.pill{display:inline-flex;gap:6px;align-items:center;background:var(--ru);color:var(--bk);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:800}
+.ev{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--ln)}.ev:first-of-type{border-top:0}
+.ev b{width:54px;text-align:center;font-weight:800;color:var(--sg);font-size:13px}
+.gate{max-width:520px;margin:60px auto;padding:0 18px}
+.gate .box{padding:30px;display:flex;flex-direction:column;gap:14px}
+.err{color:#FFB4A6;font-weight:600;margin:0}
+.ok{color:var(--sg);font-weight:600;margin:0}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.story{width:min(420px,92vw);height:min(760px,88vh);border-radius:24px;position:relative;overflow:hidden;background:#000}
+.story img{width:100%;height:100%;object-fit:cover}
+.story .sh{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 25%,transparent 60%,rgba(0,0,0,.75))}
+.bars{position:absolute;left:14px;right:14px;top:14px;display:flex;gap:4px}.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}.bars i b{display:block;height:100%;width:0;background:#fff}
+.bars i.done b{width:100%}.bars i.now b{animation:fill 6s linear forwards}@keyframes fill{to{width:100%}}
+.story .who{position:absolute;left:16px;right:16px;top:30px;display:flex;align-items:center;gap:10px;font-weight:800}
+.story .cap{position:absolute;left:20px;right:20px;bottom:40px;margin:0;font-weight:800;font-size:28px;line-height:1.08;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.x{margin-left:auto;background:none;border:0;color:#fff;font-size:30px;line-height:1}
+.nav{position:absolute;top:0;bottom:0;width:40%;background:none;border:0}.nav.l{left:0}.nav.r{right:0}
+.menu{position:absolute;right:20px;top:56px;background:#252019;border:1px solid var(--ln);border-radius:14px;padding:6px;z-index:5;min-width:200px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--tx);padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px}
+.menu button:hover{background:var(--ln)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--cr);color:var(--bk);padding:12px 18px;border-radius:99px;font-weight:700;z-index:60;animation:fade .2s}
+.skel{height:220px;border-radius:26px;background:linear-gradient(90deg,var(--cd),#221E1B,var(--cd));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav class="modes" aria-label="Choose your world" style="background:#F6F4EA;border-bottom:1px solid #DCD8C8;position:sticky;top:0;z-index:90;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:safe center;align-items:center;gap:6px;padding:9px 12px;white-space:nowrap;font:800 13px/1 Inter,system-ui,sans-serif;letter-spacing:.06em"><a href="/corporate/" style="background:#16405A;color:#EEF2F5;text-decoration:none;padding:10px 18px;border-radius:99px;">CORPORATE</a><a href="/startups/" style="background:#1E3A2F;color:#F7F3EA;text-decoration:none;padding:10px 18px;border-radius:99px;">STARTUPS</a><a href="/new-age/" style="background:#B4471A;color:#FFF6EC;text-decoration:none;padding:10px 18px;border-radius:99px;">NEW AGE</a><span style="width:1px;height:20px;background:#CFCBBB;margin:0 6px" aria-hidden="true"></span><a href="/community/" style="color:#E0703C;text-decoration:none;padding:10px 12px;text-decoration:underline;text-underline-offset:4px;">COCO COMMUNITY</a><a href="/break-catering/" style="color:#B4471A;text-decoration:none;padding:10px 12px;">BREAK CATERING</a><a href="/studio/" style="color:#123C51;text-decoration:none;padding:10px 12px;">OFFICE STUDIO</a><a href="/pay/" style="color:#123C51;text-decoration:none;padding:10px 12px;">PAY RENT</a></nav><script>(function(){var n=document.querySelector("nav.modes");if(!n)return;function f(){var h=n.offsetHeight;document.documentElement.style.setProperty("--mb",h+"px");var e=n.nextElementSibling;while(e&&(e.tagName==="SCRIPT"||e.tagName==="STYLE"))e=e.nextElementSibling;[].slice.call(document.querySelectorAll("header,.top,nav")).forEach(function(x){if(x!==n&&getComputedStyle(x).position==="sticky"&&parseFloat(getComputedStyle(x).top)<h)x.style.top=h+"px"})}f();addEventListener("resize",f);addEventListener("load",f)})();</script>
+<header class="top"><div class="in">
+<a class="brand" href="/community/" aria-label="The CoCo Community home"><svg role="img" aria-label="The CoCo Community" width="39" height="52" viewBox="0 0 206 272" style=""><title>The CoCo Community</title><text x="6" y="44" font-family="Archivo,Arial Black,Arial,sans-serif" font-weight="900" font-size="46" fill="#F5EDE1">THE</text><circle cx="130" cy="110" r="39" fill="none" stroke="#F5EDE1" stroke-width="26"/><path d="M85.6 137.6A39 39 0 1 1 85.6 82.4" fill="none" stroke="#0F0D0C" stroke-width="36" stroke-linecap="butt"/><path d="M85.6 137.6A39 39 0 1 1 85.6 82.4" fill="none" stroke="#F5EDE1" stroke-width="26" stroke-linecap="butt"/><circle cx="130" cy="216" r="39" fill="none" stroke="#F5EDE1" stroke-width="26"/><path d="M85.6 243.6A39 39 0 1 1 85.6 188.4" fill="none" stroke="#0F0D0C" stroke-width="36" stroke-linecap="butt"/><path d="M85.6 243.6A39 39 0 1 1 85.6 188.4" fill="none" stroke="#F5EDE1" stroke-width="26" stroke-linecap="butt"/><circle cx="193" cy="249" r="9.5" fill="#F5EDE1"/></svg><div><h1>The <i>CoCo</i> Community<i>.</i></h1><small>BY THE COWORKING COMPANY</small></div></a>
+<nav class="tabs" id="tabs" aria-label="Filter the feed"></nav>
+<div class="me" id="me"></div>
+</div></header>
+<div id="app"><div class="layout"><div></div><div><div class="skel"></div></div></div></div>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm";
+const sb = createClient("https://kedmkbgizyepxwftahmk.supabase.co", "sb_publishable_SAeCe3CFJGoPIVGhqoTHEA_dPAEMIOV", { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+const W = [["corporate","CORPORATE","#6FC1DD"],["startups","STARTUPS","#8FD1A8"],["newage","NEW AGE","#E0703C"],["break","BREAK","#F5EDE1"],["coco","COCO","#F5EDE1"]];
+const wc = (k) => (W.find((w) => w[0] === k) || W[4])[2], wl = (k) => (W.find((w) => w[0] === k) || W[4])[1];
+const ICON = { heart:"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z", fire:"M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z", clap:"M7 11l4-4M9 13l5-5M11 15l5-5M6 15c2 4 6 6 10 3l3-3-4-4", coffee:"M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 11h2a2 2 0 0 1 0 4h-2", send:"M4 12l16-8-6 16-2-7z" };
+const ico = (n, c = "currentColor", s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+const AV = ["#B4471A","#1E3A2F","#16405A","#6B5B95","#8C523C","#2E6B4F"];
+const avc = (id) => AV[parseInt((id || "0").replace(/[^0-9a-f]/gi, "").slice(0, 6) || "0", 16) % AV.length];
+const ini = (n) => (n || "M").split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0].toUpperCase()).join("");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const ago = (iso) => { const m = Math.max(1, Math.round((Date.now() - new Date(iso)) / 60000)); return m < 60 ? m + "m" : m < 1440 ? Math.round(m / 60) + "h" : Math.round(m / 1440) + "d"; };
+const $ = (s, r = document) => r.querySelector(s);
+const app = $("#app");
+let S = { world: "coco", posts: [], stories: [], me: null, profile: null, mode: "post", postWorld: "coco", img: null, opts: ["", ""], rating: 5, busy: false };
+const urlCache = new Map();
+async function media(path) {
+  if (!path) return null; const h = urlCache.get(path); if (h && Date.now() - h.t < 3000e3) return h.u;
+  const { data } = await sb.storage.from("coco-media").createSignedUrl(path, 3600); if (!data) return null; urlCache.set(path, { u: data.signedUrl, t: Date.now() }); return data.signedUrl;
+}
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return gate();
+  const { data: p } = await sb.from("profiles").select("id,full_name,role,company_id,status,designation").eq("id", session.user.id).maybeSingle();
+  S.me = session.user; S.profile = p;
+  if (!p || (!p.company_id && p.role !== "staff")) return gate("pending");
+  renderShell(); await Promise.all([loadFeed(), loadStories(), loadEvents()]);
+  const ch = sb.channel("coco-web"); ["coco_posts","coco_comments","coco_reactions","coco_votes","coco_stories"].forEach((t) => ch.on("postgres_changes", { event: "*", schema: "public", table: t }, debounce(() => { loadFeed(); if (t === "coco_stories") loadStories(); }, 600))); ch.subscribe();
+}
+function debounce(f, ms) { let t; return () => { clearTimeout(t); t = setTimeout(f, ms); }; }
+
+function gate(kind) {
+  $("#tabs").innerHTML = ""; $("#me").innerHTML = kind ? `<button class="ghost" id="so">Sign out</button>` : "";
+  if (kind) $("#so").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  app.innerHTML = `<div class="gate"><div class="box" style="align-items:center;text-align:center;background:#F5EDE1;color:#0F0D0C;border:0"><svg role="img" aria-label="The CoCo Community" width="115" height="170" viewBox="0 0 206 302" style=""><title>The CoCo Community</title><text x="6" y="44" font-family="Archivo,Arial Black,Arial,sans-serif" font-weight="900" font-size="46" fill="#0F0D0C">THE</text><circle cx="130" cy="110" r="39" fill="none" stroke="#0F0D0C" stroke-width="26"/><path d="M85.6 137.6A39 39 0 1 1 85.6 82.4" fill="none" stroke="#F5EDE1" stroke-width="36" stroke-linecap="butt"/><path d="M85.6 137.6A39 39 0 1 1 85.6 82.4" fill="none" stroke="#0F0D0C" stroke-width="26" stroke-linecap="butt"/><circle cx="130" cy="216" r="39" fill="none" stroke="#0F0D0C" stroke-width="26"/><path d="M85.6 243.6A39 39 0 1 1 85.6 188.4" fill="none" stroke="#F5EDE1" stroke-width="36" stroke-linecap="butt"/><path d="M85.6 243.6A39 39 0 1 1 85.6 188.4" fill="none" stroke="#0F0D0C" stroke-width="26" stroke-linecap="butt"/><circle cx="193" cy="249" r="9.5" fill="#0F0D0C"/><text x="2" y="296" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="19.5" letter-spacing="5.4" fill="#0F0D0C">COMMUNITY</text></svg></div>
+  <div class="box" style="margin-top:16px">${kind === "pending" ? `<h2 style="margin:0;font-size:26px">Almost there</h2><p style="margin:0;color:var(--mu)">Your registration is waiting for our front desk to link you to your company. The CoCo Community opens as soon as that's done.</p>` :
+  `<h2 style="margin:0;font-size:28px;line-height:1.05">Members only. Sign in to join the conversation.</h2>
+   <p style="margin:0;color:var(--mu)">Use the email you registered with TCC. We'll email you a code.</p>
+   <input class="field" id="em" type="email" autocomplete="email" placeholder="you@company.com" aria-label="Email">
+   <div id="codeRow" hidden><input class="field" id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="Code from the email" aria-label="Code"></div>
+   <p class="err" id="ge" hidden></p><button class="btn" id="go">Email me a code</button>
+   <p style="margin:0;font-size:13px;color:var(--mu)">New to TCC? <a href="/app/#/register">Register here</a>. Prefer the phone? Get the app on the <a href="https://apps.apple.com/in/app/id6839205241">App Store</a> or <a href="https://play.google.com/store/apps/details?id=in.thecoworkingcompany.app">Google Play</a>.</p>`}</div></div>`;
+  if (kind) return;
+  let sent = false;
+  $("#go").onclick = async () => {
+    const em = $("#em").value.trim().toLowerCase(), ge = $("#ge"); ge.hidden = true; $("#go").disabled = true;
+    try {
+      if (!sent) { const { error } = await sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: false } }); if (error) throw error; sent = true; $("#codeRow").hidden = false; $("#go").textContent = "Sign in"; $("#code").focus(); }
+      else { const { error } = await sb.auth.verifyOtp({ email: em, token: $("#code").value.trim(), type: "email" }); if (error) throw error; location.reload(); }
+    } catch (e) { ge.textContent = /not found|signups/i.test(e.message) ? "We couldn't find a member with that email. Use the email you registered with, or register first." : /expired|invalid/i.test(e.message) ? "That code didn't work or has expired. Request a new one." : e.message; ge.hidden = false; }
+    $("#go").disabled = false;
+  };
+}
+
+function renderShell() {
+  $("#tabs").innerHTML = W.map(([k, l, c]) => `<button class="tab" data-w="${k}" aria-pressed="${S.world === k}" style="${S.world === k ? "" : `color:${k === "coco" || k === "break" ? "var(--tx)" : c}`}">${l}</button>`).join("");
+  $("#tabs").onclick = (e) => { const b = e.target.closest(".tab"); if (!b) return; S.world = b.dataset.w; renderShell(); loadFeed(); };
+  const n = S.profile.full_name || S.me.email;
+  $("#me").innerHTML = `<span class="av" style="background:${avc(S.me.id)}" title="${esc(n)}">${esc(ini(n))}</span><button class="ghost" id="so">Sign out</button>`;
+  $("#so").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  if ($("#feed")) return;
+  app.innerHTML = `<div class="layout">
+  <aside class="side left">
+    <div class="box" style="background:#F5EDE1;border:0;display:flex;flex-direction:column;align-items:center;gap:12px"><svg role="img" aria-label="The CoCo Community" width="115" height="170" viewBox="0 0 206 302" style=""><title>The CoCo Community</title><text x="6" y="44" font-family="Archivo,Arial Black,Arial,sans-serif" font-weight="900" font-size="46" fill="#0F0D0C">THE</text><circle cx="130" cy="110" r="39" fill="none" stroke="#0F0D0C" stroke-width="26"/><path d="M85.6 137.6A39 39 0 1 1 85.6 82.4" fill="none" stroke="#F5EDE1" stroke-width="36" stroke-linecap="butt"/><path d="M85.6 137.6A39 39 0 1 1 85.6 82.4" fill="none" stroke="#0F0D0C" stroke-width="26" stroke-linecap="butt"/><circle cx="130" cy="216" r="39" fill="none" stroke="#0F0D0C" stroke-width="26"/><path d="M85.6 243.6A39 39 0 1 1 85.6 188.4" fill="none" stroke="#F5EDE1" stroke-width="36" stroke-linecap="butt"/><path d="M85.6 243.6A39 39 0 1 1 85.6 188.4" fill="none" stroke="#0F0D0C" stroke-width="26" stroke-linecap="butt"/><circle cx="193" cy="249" r="9.5" fill="#0F0D0C"/><text x="2" y="296" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="19.5" letter-spacing="5.4" fill="#0F0D0C">COMMUNITY</text></svg><p style="margin:0;font-size:13px;color:#4A3B30;text-align:center">Members only · Corporate, Startups &amp; New Age</p></div>
+    <div class="box legend"><p class="k">THREE WORLDS, ONE COCO</p><span><i style="background:var(--te)"></i>Corporate</span><span><i style="background:var(--sg)"></i>Startups</span><span><i style="background:var(--ru)"></i>New Age</span></div>
+    <div class="box"><p class="k">QUICK LINKS</p><div style="display:flex;flex-direction:column;gap:8px;font-weight:700"><a href="/break-catering/">BREAK catering</a><a href="/pay/">Pay rent</a><a href="/app/">Member area</a><a href="/studio/">Office Studio</a></div></div>
+  </aside>
+  <main>
+    <div class="stories" id="stories"></div>
+    <section class="composer" id="composer" aria-label="Share to CoCo"></section>
+    <div class="feed" id="feed"><div class="skel"></div><div class="skel"></div></div>
+  </main>
+  <aside class="side right">
+    <div class="live"><div><span class="pill">● AT BREAK</span><p style="margin:10px 0 0;font-weight:800;font-size:28px;line-height:1">The café you can work from</p><p style="margin:6px 0 0;color:#D9CFC3;font-size:14px">4th floor, Orange City Mall 1 · <a href="/#break" style="color:#FFF6EC">See the menu</a></p></div></div>
+    <div class="box" id="events"><p class="k">THIS WEEK ON COCO</p><p style="margin:0;color:var(--mu);font-size:14px">Loading…</p></div>
+    <div class="box"><p class="k">COMMUNITY RULES</p><p style="margin:0;font-size:14px;line-height:1.5;color:#D9CFC3">Only verified TCC members are here. Be kind, keep it professional, no spam or selling. Use ··· on any post to report it or block someone; we review reports within 24 hours.</p></div>
+  </aside></div>`;
+  renderComposer();
+}
+
+function renderComposer() {
+  const isStaff = S.profile.role === "staff";
+  const modes = [["post","Post"],["story","Story"],["win","Win"],["poll","Poll"],["review","Review"]];
+  const hints = { post:"What did you get done today, " + esc((S.profile.full_name || "").split(" ")[0] || "there") + "?", story:"Add a caption for your story (optional)", win:"Tell everyone what you achieved", poll:"Ask the community a question", review:"How was your day at TCC?" };
+  const c = $("#composer");
+  c.innerHTML = `<div class="modes">${modes.map(([k, l]) => `<button class="mode" data-m="${k}" aria-pressed="${S.mode === k}">${l}</button>`).join("")}</div>
+  ${S.mode !== "story" ? `<div class="row" role="group" aria-label="Post to">${W.filter((w) => w[0] !== "break" || isStaff).map(([k, l, col]) => `<button class="wchip" data-pw="${k}" aria-pressed="${S.postWorld === k}" style="color:${k === "coco" || k === "break" ? "var(--tx)" : col}">${l}</button>`).join("")}</div>` : ""}
+  ${S.mode === "win" ? `<input class="field" id="winT" maxlength="60" placeholder='Milestone, e.g. "10 people" or "First client"'>` : ""}
+  <textarea class="field" id="body" maxlength="${S.mode === "story" ? 140 : 1000}" placeholder="${hints[S.mode]}"></textarea>
+  ${S.mode === "poll" ? `<div id="opts">${S.opts.map((o, i) => `<input class="field" data-o="${i}" maxlength="60" placeholder="Option ${i + 1}" value="${esc(o)}" style="margin-bottom:8px">`).join("")}${S.opts.length < 4 ? `<button class="attach" id="addOpt">+ Add option</button>` : ""}</div>` : ""}
+  ${S.mode === "review" ? `<div class="row" id="rate">${[1,2,3,4,5].map((n) => `<button class="mode" data-r="${n}" aria-label="${n} stars" style="background:none;font-size:30px;padding:0 2px;color:${n <= S.rating ? "var(--ru)" : "var(--ln)"}">★</button>`).join("")}</div>` : ""}
+  ${S.img ? `<img class="preview" src="${S.img.url}" alt="Selected photo">` : ""}
+  <div class="row">${S.mode !== "poll" ? `<label class="attach">${S.img ? "Change photo" : S.mode === "story" ? "Choose a photo" : "Add a photo"}<input type="file" id="file" accept="image/*" hidden></label>` : ""}${S.img ? `<button class="attach" id="rmImg">Remove photo</button>` : ""}<span style="flex:1"></span><p class="err" id="ce" hidden></p><button class="btn" id="share">${S.mode === "story" ? "Share story" : "Share"}</button></div>`;
+  c.onclick = async (e) => {
+    const m = e.target.closest("[data-m]"); if (m) { S.mode = m.dataset.m; return renderComposer(); }
+    const w = e.target.closest("[data-pw]"); if (w) { S.postWorld = w.dataset.pw; return renderComposer(); }
+    const r = e.target.closest("[data-r]"); if (r) { S.rating = +r.dataset.r; const b = $("#body").value; renderComposer(); $("#body").value = b; return; }
+    if (e.target.id === "addOpt") { S.opts = [...readOpts(), ""]; const b = $("#body").value; renderComposer(); $("#body").value = b; return; }
+    if (e.target.id === "rmImg") { S.img = null; const b = $("#body").value; renderComposer(); $("#body").value = b; return; }
+    if (e.target.id === "share") share();
+  };
+  const f = $("#file"); if (f) f.onchange = () => { const x = f.files[0]; if (!x) return; if (x.size > 8e6) return toast("Photos up to 8 MB please"); const b = $("#body").value; S.img = { file: x, url: URL.createObjectURL(x) }; renderComposer(); $("#body").value = b; };
+}
+const readOpts = () => [...document.querySelectorAll("[data-o]")].map((i) => i.value);
+
+async function upload(file, base) {
+  const ext = (file.type.split("/")[1] || "jpg").replace("jpeg", "jpg").slice(0, 5);
+  const path = `${S.me.id}/${base}-${Date.now()}.${ext}`;
+  const { error } = await sb.storage.from("coco-media").upload(path, file, { contentType: file.type, upsert: false });
+  if (error) throw error; return path;
+}
+async function share() {
+  const ce = $("#ce"), body = $("#body").value.trim(); ce.hidden = true;
+  const fail = (t) => { ce.textContent = t; ce.hidden = false; };
+  try {
+    $("#share").disabled = true;
+    if (S.mode === "story") {
+      if (!S.img) return fail("Choose a photo for your story.");
+      const image_path = await upload(S.img.file, "story");
+      const { error } = await sb.from("coco_stories").insert({ image_path, caption: body || null }); if (error) throw error;
+      toast("Story shared for 24 hours"); loadStories();
+    } else {
+      if (!body) return fail("Write something first.");
+      const opts = S.mode === "poll" ? readOpts().map((o) => o.trim()).filter(Boolean) : null;
+      if (S.mode === "poll" && opts.length < 2) return fail("Add at least two options.");
+      const win = S.mode === "win" ? ($("#winT").value || "").trim() : null;
+      if (S.mode === "win" && !win) return fail("Add your milestone.");
+      const image_path = S.img ? await upload(S.img.file, "post") : null;
+      const kind = S.mode === "post" && image_path ? "photo" : S.mode;
+      const { error } = await sb.from("coco_posts").insert({ world: S.postWorld, kind, body, image_path, win_title: win, rating: S.mode === "review" ? S.rating : null, poll_options: opts }); if (error) throw error;
+      toast("Shared to CoCo"); loadFeed();
+    }
+    S.img = null; S.opts = ["", ""]; S.rating = 5; renderComposer();
+  } catch (e) { fail(e.message || "Couldn't share. Try again."); } finally { const b = $("#share"); if (b) b.disabled = false; }
+}
+
+async function loadStories() {
+  const { data } = await sb.rpc("coco_story_list"); S.stories = data || [];
+  const el = $("#stories"); if (!el) return;
+  el.innerHTML = `<button class="st add" id="addStory"><span class="ring">+</span>Your story</button>` + S.stories.map((s, i) => `<button class="st" data-s="${i}"><span class="ring"><img alt="" data-path="${esc(s.image_path)}"></span>${esc((s.author_name || "").split(" ")[0])}</button>`).join("");
+  el.querySelectorAll("img[data-path]").forEach(async (im) => { im.src = await media(im.dataset.path) || ""; });
+  el.onclick = (e) => { if (e.target.closest("#addStory")) { S.mode = "story"; renderComposer(); $("#composer").scrollIntoView({ behavior: "smooth", block: "center" }); return; } const b = e.target.closest("[data-s]"); if (b) openStory(+b.dataset.s); };
+}
+function openStory(i) {
+  const s = S.stories[i]; if (!s) return closeStory();
+  closeStory(true);
+  const o = document.createElement("div"); o.className = "overlay"; o.id = "ov";
+  o.innerHTML = `<div class="story"><img alt="" id="si"><div class="sh"></div><div class="bars">${S.stories.map((_, j) => `<i class="${j < i ? "done" : j === i ? "now" : ""}"><b></b></i>`).join("")}</div>
+  <div class="who"><span class="av" style="width:34px;height:34px;font-size:12px;background:${avc(s.author_id)}">${esc(ini(s.author_name))}</span>${esc(s.author_name)} <span style="font-weight:500;color:#ddd">· ${ago(s.created_at)}</span><button class="x" aria-label="Close">×</button></div>
+  ${s.caption ? `<p class="cap">${esc(s.caption)}</p>` : ""}<button class="nav l" aria-label="Previous"></button><button class="nav r" aria-label="Next"></button></div>`;
+  document.body.appendChild(o);
+  media(s.image_path).then((u) => { const im = $("#si"); if (im) im.src = u || ""; });
+  o.onclick = (e) => { if (e.target.closest(".x") || e.target === o) return closeStory(); if (e.target.closest(".nav.l")) return openStory(i - 1); if (e.target.closest(".nav.r")) return openStory(i + 1); };
+  S.storyT = setTimeout(() => openStory(i + 1), 6000);
+}
+function closeStory(keep) { clearTimeout(S.storyT); const o = $("#ov"); if (o) o.remove(); }
+document.addEventListener("keydown", (e) => { if (!$("#ov")) return; if (e.key === "Escape") closeStory(); });
+
+async function loadFeed() {
+  const { data, error } = await sb.rpc("coco_feed", { p_world: S.world === "coco" ? null : S.world, p_limit: 40 });
+  const el = $("#feed"); if (!el) return;
+  if (error) { el.innerHTML = `<p class="err">${esc(error.message)}</p>`; return; }
+  const drafts = {}; el.querySelectorAll("[data-cin]").forEach((i) => { if (i.value) drafts[i.dataset.cin] = i.value; });
+  S.posts = data || [];
+  el.innerHTML = S.posts.length ? S.posts.map(card).join("") + `<p style="text-align:center;color:var(--mu);font-size:14px">You're all caught up. Go say hi at BREAK.</p>` : `<div class="box" style="text-align:center;padding:40px"><p style="margin:0;font-weight:800;font-size:20px">Nothing here yet</p><p style="margin:6px 0 0;color:var(--mu)">Be the first to post in ${wl(S.world)}.</p></div>`;
+  el.querySelectorAll("img[data-path]").forEach(async (im) => { im.src = await media(im.dataset.path) || ""; });
+  Object.entries(drafts).forEach(([k, v]) => { const i = el.querySelector(`[data-cin="${k}"]`); if (i) i.value = v; });
+}
+function card(p) {
+  const c = wc(p.world), rs = p.reactions || {}, mine = p.my_reactions || [];
+  const votes = p.votes || [], tot = votes.reduce((a, b) => a + b, 0), voted = p.my_vote !== null && p.my_vote !== undefined;
+  return `<article class="post" data-id="${p.id}">
+  <div class="ph" style="position:relative"><span class="av" style="background:${avc(p.author_id)}">${esc(ini(p.author_name))}</span><div><p class="nm">${esc(p.author_name)}<span class="wtag" style="background:${c}">${wl(p.world)}</span></p><p class="mt">${esc([p.author_role, p.author_company, ago(p.created_at)].filter(Boolean).join(" · "))}</p></div><button class="more" data-more aria-label="More options">···</button></div>
+  <p class="body">${esc(p.body)}</p>
+  ${p.image_path ? `<img class="pimg" alt="" loading="lazy" data-path="${esc(p.image_path)}">` : ""}
+  ${p.kind === "win" && p.win_title ? `<div class="win" style="background:${c}"><span>MILESTONE UNLOCKED</span><b>${esc(p.win_title)}</b></div>` : ""}
+  ${p.kind === "review" && p.rating ? `<div class="stars" aria-label="${p.rating} out of 5">${"★".repeat(p.rating)}<i>${"★".repeat(5 - p.rating)}</i></div>` : ""}
+  ${p.kind === "poll" && p.poll_options ? `<div>${p.poll_options.map((o, i) => { const pct = tot ? Math.round((votes[i] || 0) / tot * 100) : 0; return `<button class="opt ${p.my_vote === i ? "on" : ""}" data-vote="${i}"><i class="bar" style="width:${voted ? pct : 0}%"></i><span>${esc(o)}</span><span style="color:var(--mu)">${voted ? pct + "%" : ""}</span></button>`; }).join("")}<p style="margin:0;font-size:13px;color:var(--mu)">${tot} ${tot === 1 ? "vote" : "votes"}${voted ? "" : " · tap to vote"}</p></div>` : ""}
+  <div class="reacts">${["heart","fire","clap","coffee"].map((k) => { const on = mine.includes(k); return `<button class="re ${on ? "on" : ""}" data-react="${k}" aria-pressed="${on}" aria-label="${k}" style="${on ? `background:${c};border-color:${c}` : ""}">${ico(k)}${rs[k] || 0}</button>`; }).join("")}<span style="margin-left:auto;color:var(--mu);font-size:13px;font-weight:600">${p.comment_count} ${p.comment_count === 1 ? "remark" : "remarks"}</span></div>
+  ${(p.comments || []).length ? `<div class="cmts">${p.comment_count > p.comments.length ? `<p style="color:var(--mu)">${p.comment_count - p.comments.length} earlier remarks</p>` : ""}${p.comments.map((x) => `<p><b>${esc(x.author)}</b> ${esc(x.body)}</p>`).join("")}</div>` : ""}
+  <div class="cin"><span class="av" style="width:34px;height:34px;font-size:12px;background:${avc(S.me.id)}">${esc(ini(S.profile.full_name))}</span><input data-cin="${p.id}" maxlength="500" placeholder="Add a remark…" aria-label="Add a remark"><button class="send" data-send aria-label="Post remark">${ico("send", "#0F0D0C")}</button></div>
+  </article>`;
+}
+document.addEventListener("click", async (e) => {
+  const post = e.target.closest(".post"); if (!post) { document.querySelectorAll(".menu").forEach((m) => m.remove()); return; }
+  const p = S.posts.find((x) => x.id === post.dataset.id); if (!p) return;
+  const r = e.target.closest("[data-react]");
+  if (r) {
+    const k = r.dataset.react, on = (p.my_reactions || []).includes(k);
+    p.my_reactions = on ? p.my_reactions.filter((x) => x !== k) : [...(p.my_reactions || []), k]; p.reactions = { ...(p.reactions || {}), [k]: Math.max(0, ((p.reactions || {})[k] || 0) + (on ? -1 : 1)) };
+    r.outerHTML = (() => { const c = wc(p.world), n = !on; return `<button class="re ${n ? "on pop" : ""}" data-react="${k}" aria-pressed="${n}" aria-label="${k}" style="${n ? `background:${c};border-color:${c}` : ""}">${ico(k)}${p.reactions[k]}</button>`; })();
+    const q = on ? sb.from("coco_reactions").delete().match({ post_id: p.id, user_id: S.me.id, kind: k }) : sb.from("coco_reactions").insert({ post_id: p.id, kind: k });
+    const { error } = await q; if (error) { toast("Couldn't react"); loadFeed(); } return;
+  }
+  const v = e.target.closest("[data-vote]");
+  if (v) { const { error } = await sb.from("coco_votes").upsert({ post_id: p.id, user_id: S.me.id, option_index: +v.dataset.vote }); if (error) toast("Couldn't vote"); else loadFeed(); return; }
+  if (e.target.closest("[data-send]")) return sendComment(post, p);
+  if (e.target.closest(".pimg")) { const u = e.target.src; if (u) window.open(u, "_blank", "noopener"); return; }
+  if (e.target.closest("[data-more]")) {
+    document.querySelectorAll(".menu").forEach((m) => m.remove());
+    const m = document.createElement("div"); m.className = "menu";
+    m.innerHTML = p.mine ? `<button data-act="del">Delete post</button>` : `<button data-act="rep">Report post</button><button data-act="blk">Block ${esc(p.author_name)}</button>`;
+    post.querySelector(".ph").appendChild(m); return;
+  }
+  const a = e.target.closest("[data-act]");
+  if (a) {
+    a.closest(".menu").remove();
+    if (a.dataset.act === "del" && confirm("Delete this post?")) { await sb.from("coco_posts").delete().eq("id", p.id); loadFeed(); }
+    if (a.dataset.act === "rep") { await sb.from("coco_reports").insert({ post_id: p.id, reason: "Reported from website" }); toast("Thanks. Our team will review it within 24 hours."); }
+    if (a.dataset.act === "blk" && confirm(`Block ${p.author_name}? You won't see their posts.`)) { await sb.from("coco_blocks").insert({ blocked_id: p.author_id }); loadFeed(); toast("Blocked"); }
+  }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("[data-cin]")) { const post = e.target.closest(".post"); const p = S.posts.find((x) => x.id === post.dataset.id); if (p) sendComment(post, p); } });
+async function sendComment(post, p) {
+  const i = post.querySelector("[data-cin]"), body = i.value.trim(); if (!body) return;
+  i.disabled = true; const { error } = await sb.from("coco_comments").insert({ post_id: p.id, body }); i.disabled = false;
+  if (error) return toast("Couldn't post your remark"); i.value = ""; loadFeed();
+}
+async function loadEvents() {
+  const el = $("#events"); if (!el) return;
+  const { data } = await sb.from("community_events").select("*").gte("starts_at", new Date().toISOString()).order("starts_at").limit(4);
+  el.innerHTML = `<p class="k">THIS WEEK ON COCO</p>` + ((data || []).length ? data.map((e) => `<div class="ev"><b>${new Date(e.starts_at).toLocaleDateString("en-IN", { weekday: "short" }).toUpperCase()}</b><span style="font-weight:700">${esc(e.title || e.name || "Event")}</span></div>`).join("") : `<p style="margin:0;color:var(--mu);font-size:14px;line-height:1.5">No events posted yet. Watch this space for code &amp; coffee, founder breakfasts and Friday socials at BREAK.</p>`);
+}
+sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT") location.reload(); });
+boot();
+</script>
+</body></html>
