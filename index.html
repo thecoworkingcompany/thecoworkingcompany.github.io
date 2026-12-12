@@ -3263,6 +3263,17 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
 
   if(!go(location.hash,false))show("home");
 
+  // Landing straight on a section: images below load as we go and push the page about,
+  // so put the reader back on the right heading once things have settled.
+  if(FLOW&&location.hash&&roomOf(location.hash)){
+    var touched=false;
+    ["wheel","touchstart","keydown"].forEach(function(ev){
+      window.addEventListener(ev,function(){touched=true},{passive:true,once:true});
+    });
+    var settle=function(){if(!touched)go(location.hash,false)};
+    window.addEventListener("load",function(){setTimeout(settle,100);setTimeout(settle,700);setTimeout(settle,1600)});
+  }
+
   // In flow mode the tabs follow the scroll
   if(FLOW&&"IntersectionObserver" in window){
     var panes=ROOMS.map(function(r){return document.getElementById("room-"+r.id)}).filter(Boolean);
