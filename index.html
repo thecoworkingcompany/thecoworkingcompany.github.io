@@ -77,6 +77,11 @@
   .site-menu a{display:block;padding:11px 2px;color:#F3EFE6!important;text-decoration:none;font:600 15px/1.2 var(--sans);border-bottom:1px solid rgba(255,255,255,.07)}
   .site-menu a:active{opacity:.6}
 }
+
+.strip-3{display:grid!important;grid-template-columns:repeat(3,1fr);gap:16px;overflow:visible!important}
+.strip-3 figure{margin:0;width:auto!important;min-width:0!important}
+.strip-3 img{width:100%;height:220px;object-fit:cover;display:block}
+@media (max-width:760px){.strip-3{grid-template-columns:1fr;gap:12px}.strip-3 img{height:200px}}
 </style><link rel="stylesheet" href="/mobile.css?v=2"></head><body><nav class="modes" aria-label="Choose your world" style="background:#F6F4EA;border-bottom:1px solid #DCD8C8;position:sticky;top:0;z-index:90;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:safe center;align-items:center;gap:6px;padding:9px 12px;white-space:nowrap;font:800 13px/1 Inter,system-ui,sans-serif;letter-spacing:.06em"><a href="/corporate/" style="background:#16405A;color:#EEF2F5;text-decoration:none;padding:10px 18px;border-radius:99px;">CORPORATE</a><a href="/startups/" style="background:#1E3A2F;color:#F7F3EA;text-decoration:none;padding:10px 18px;border-radius:99px;">STARTUPS</a><a href="/new-age/" style="background:#B4471A;color:#FFF6EC;text-decoration:none;padding:10px 18px;border-radius:99px;">NEW AGE</a><span style="width:1px;height:20px;background:#CFCBBB;margin:0 6px" aria-hidden="true"></span><a href="/community/" style="color:#E0703C;text-decoration:none;padding:10px 12px;">COCO COMMUNITY</a><a href="/break-catering/" style="color:#B4471A;text-decoration:none;padding:10px 12px;">BREAK CATERING</a><a href="/studio/" style="color:#123C51;text-decoration:none;padding:10px 12px;">OFFICE STUDIO</a><a href="/pay/" style="color:#123C51;text-decoration:none;padding:10px 12px;">PAY RENT</a><a href="/for-developers.html" style="color:#6E4128;text-decoration:none;padding:10px 12px;">LIST YOUR PROPERTY</a><a href="/app/#/sign-in" style="color:#1E3A2F;text-decoration:none;padding:10px 12px;">MEMBER LOGIN</a></nav><script>(function(){var n=document.querySelector("nav.modes");if(!n)return;function f(){var h=n.offsetHeight;document.documentElement.style.setProperty("--mb",h+"px");var e=n.nextElementSibling;while(e&&(e.tagName==="SCRIPT"||e.tagName==="STYLE"))e=e.nextElementSibling;[].slice.call(document.querySelectorAll("header,.top,nav")).forEach(function(x){if(x!==n&&getComputedStyle(x).position==="sticky"&&parseFloat(getComputedStyle(x).top)<h)x.style.top=h+"px"})}f();addEventListener("resize",f);addEventListener("load",f)})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://kedmkbgizyepxwftahmk.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com">
@@ -681,7 +686,7 @@ footer{position:relative;overflow:hidden}
 
 <header class="top">
   <div class="wrap">
-    <a href="#home" aria-label="The Coworking Company home"><img class="logo" src="assets/wordmark.png" alt="The Coworking Company" width="120" height="46"></a>
+    <a href="#home" aria-label="The Coworking Company home"><img class="logo" src="assets/wordmark.png" alt="The Coworking Company" width="120" height="46" loading="lazy" decoding="async"></a>
     <nav class="rooms-nav" aria-label="Sections"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">
   <span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span> Menu
 </button>
@@ -845,19 +850,12 @@ footer{position:relative;overflow:hidden}
         <figure class="sp e"><img src="assets/cafe-bar.jpg" alt="Café with a curved counter and rattan bar chairs" loading="lazy"><figcaption><b>Café &amp; break area</b><span>Some conversations begin with coffee.</span></figcaption></figure>
       </div>
     </div>
-    <div class="strip" tabindex="0" aria-label="More photos of our spaces, scroll sideways" style="margin-top:28px">
+    <div class="strip strip-3" aria-label="Photos of our spaces" style="margin-top:28px">
       <figure><img src="assets/hd-booths.jpg" alt="" loading="lazy"><figcaption>Colour-blocked booths</figcaption></figure>
       <figure><img src="assets/hd-boardroom.jpg" alt="" loading="lazy"><figcaption>Boardroom</figcaption></figure>
       <figure><img src="assets/hd-konkan.jpg" alt="" loading="lazy"><figcaption>Workstations</figcaption></figure>
-      <figure><img src="assets/hd-floor-glass.jpg" alt="" loading="lazy"><figcaption>Open floor and glass rooms</figcaption></figure>
-      <figure><img src="assets/hd-cafe.jpg" alt="" loading="lazy"><figcaption>Café</figcaption></figure>
-      <figure><img src="assets/hd-meeting-green.jpg" alt="" loading="lazy"><figcaption>Meeting room</figcaption></figure>
-      <figure><img src="assets/hd-connect.jpg" alt="" loading="lazy"><figcaption>Connect. Collab. Conquer.</figcaption></figure>
-      <figure><img src="assets/hd-cabin-door.jpg" alt="" loading="lazy"><figcaption>Cabin</figcaption></figure>
-      <figure><img src="assets/hallway-tree.jpg" alt="" loading="lazy"><figcaption>Hallway</figcaption></figure>
-      <figure><img src="assets/g-lobby.jpg" alt="" loading="lazy"><figcaption>Reception lounge</figcaption></figure>
-      <figure><img src="assets/g-board.jpg" alt="" loading="lazy"><figcaption>Boardroom</figcaption></figure>
     </div>
+    <p style="margin:14px 0 0"><a href="/walkthrough.html">See all photos and the virtual walkthrough &#8594;</a></p>
   </section><section id="promises" style="padding-top:0">
     <div class="wrap">
       <p class="label">What you can count on</p>
@@ -914,7 +912,7 @@ footer{position:relative;overflow:hidden}
           </div>
         </div>
         <aside class="rec" aria-live="polite">
-          <img id="recImg" src="assets/hd-logo-desks.jpg" alt="">
+          <img id="recImg" src="assets/hd-logo-desks.jpg" alt="" loading="lazy" decoding="async">
           <div class="body">
             <span class="kick" id="recKick">Recommended for 7–10 people</span>
             <h3 id="recName">The Constellation</h3>
@@ -1123,7 +1121,7 @@ footer{position:relative;overflow:hidden}
             <div class="toast" id="toast" role="status"></div>
 
             <div class="view" data-view="today">
-              <div class="ah"><img src="assets/wordmark.png" alt="The Coworking Company"><span class="av">AD</span></div>
+              <div class="ah"><img src="assets/wordmark.png" alt="The Coworking Company" loading="lazy" decoding="async"><span class="av">AD</span></div>
               <div class="vt">Good morning, Aarav<span style="color:#F5634A">.</span></div>
               <div class="card dk"><span class="k">Your workspace</span><div class="t">The Constellation · C2</div><div class="m">Orange City Mall 1, London Street · 6th floor · Branch 4</div></div>
               <div class="qa">
@@ -1483,7 +1481,7 @@ footer{position:relative;overflow:hidden}
 <footer>
   <div class="tiles" aria-hidden="true"><i style="left:25%;top:18%;--r:17deg;--c:#C9503F;--d:-8.2s"></i><i style="left:81%;top:66%;--r:0deg;--c:#879587;--d:-1.7s"></i><i style="left:55%;top:85%;--r:6deg;--c:#164257;--d:-5.7s"></i><i style="left:25%;top:51%;--r:-23deg;--c:#8A5141;--d:-7.6s"></i><i style="left:90%;top:39%;--r:0deg;--c:#EAEBDD;--d:-6.9s"></i><i style="left:78%;top:40%;--r:-20deg;--c:#BFCAD7;--d:-3.0s"></i><i style="left:22%;top:47%;--r:23deg;--c:#C9503F;--d:-0.2s"></i><i style="left:45%;top:20%;--r:1deg;--c:#879587;--d:-6.6s"></i><i style="left:41%;top:12%;--r:6deg;--c:#164257;--d:-2.6s"></i><i style="left:19%;top:62%;--r:-26deg;--c:#8A5141;--d:-2.6s"></i><i style="left:24%;top:66%;--r:2deg;--c:#EAEBDD;--d:-1.2s"></i><i style="left:48%;top:30%;--r:7deg;--c:#BFCAD7;--d:-5.2s"></i><i style="left:46%;top:15%;--r:23deg;--c:#C9503F;--d:-1.5s"></i><i style="left:46%;top:47%;--r:-23deg;--c:#879587;--d:-4.0s"></i><i style="left:26%;top:64%;--r:-9deg;--c:#164257;--d:-1.0s"></i><i style="left:7%;top:17%;--r:-14deg;--c:#8A5141;--d:-5.4s"></i><i style="left:19%;top:15%;--r:34deg;--c:#EAEBDD;--d:-4.4s"></i><i style="left:31%;top:51%;--r:-31deg;--c:#BFCAD7;--d:-1.1s"></i><i style="left:67%;top:47%;--r:17deg;--c:#C9503F;--d:-5.9s"></i><i style="left:25%;top:71%;--r:-10deg;--c:#879587;--d:-2.2s"></i></div>
   <div class="wrap">
-    <img class="logo-frame" src="assets/logo-frame.png" alt="The Coworking Company" width="110" height="145">
+    <img class="logo-frame" src="assets/logo-frame.png" alt="The Coworking Company" width="110" height="145" loading="lazy" decoding="async">
     <p class="say">Connect. Create. <b>Collaborate.</b></p>
     <div class="meta">
       <span>Managed workspaces · Tier-2 cities</span>
@@ -3134,7 +3132,7 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
 
   // Home: index of rooms, with a framed photo that follows the pointer
   var list=document.getElementById("indexList");
-  var peek=document.createElement("div");peek.className="peek";peek.setAttribute("aria-hidden","true");peek.innerHTML='<img alt="">';document.body.appendChild(peek);
+  var peek=document.createElement("div");peek.className="peek";peek.setAttribute("aria-hidden","true");peek.innerHTML='<img alt="" loading="lazy" decoding="async">';document.body.appendChild(peek);
   if(list){
     list.innerHTML=ROOMS.slice(1).map(function(r){
       return '<li'+(r.id==="break"?' class="is-break"':'')+'><a href="#'+r.id+'" data-img="'+r.img+'"><img class="thumb" src="'+r.img+'" alt="" loading="lazy"><span class="nm">'+r.name+'</span><span class="ds">'+r.desc+'</span><span class="go" aria-hidden="true"></span></a></li>'}).join("");
