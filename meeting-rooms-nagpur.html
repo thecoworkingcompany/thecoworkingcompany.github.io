@@ -18,7 +18,7 @@
 </div></section>
 <section style="padding-top:0"><div class="wrap">
   <h2>Our rooms.</h2>
-  <p class="lede">Rates are per hour for visitors. Members get room hours with their plan and book in the app; anything over the included hours is billed at the same rate.</p>
+  <p class="lede">Members get room hours with their plan and book in the app. Visitors are welcome too — send an enquiry and we'll confirm the room and the price for your slot.</p>
   <div class="cards" id="roomCards">
     <div class="card"><h3>Loading rooms…</h3><p>If this doesn't load, call +91 91305 67291 and we'll check availability for you.</p></div>
   </div>
@@ -29,7 +29,7 @@
   <div>
     <p class="label">No account needed</p>
     <h2>Enquire about a room.</h2>
-    <p class="lede">Tell us the day, the time and how many people. We'll confirm availability and the total, usually within a couple of working hours. Meeting rooms are held at the front desk, so nothing is charged until we confirm.</p>
+    <p class="lede">Tell us the day, the time and how many people. We'll confirm availability and the price, usually within a couple of working hours. Meeting rooms are held at the front desk, so nothing is charged until we confirm.</p>
     <p style="color:var(--soft);font-size:15px">In a hurry? Call <a href="tel:+919130567291">+91 91305 67291</a> or <a href="https://wa.me/919130567291">message us on WhatsApp</a>.</p>
   </div>
   <form class="frame" id="rf" novalidate>
@@ -70,8 +70,8 @@
   var SB="https://kedmkbgizyepxwftahmk.supabase.co",K="sb_publishable_SAeCe3CFJGoPIVGhqoTHEA_dPAEMIOV";
   var FLOORS={1:"Dharampeth · 4th floor",2:"Dev Nagar · 4th & 5th floor",3:"Orange City Mall 1 · 4th floor",4:"Orange City Mall 1 · 6th floor",5:"Orange City Mall 1 · 8th floor"};
   var esc=function(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-  var rooms=[],rates={};
-  fetch(SB+"/rest/v1/rooms?select=id,name,seats,hourly_rate_paise,amenities,branch_id,sort&active=eq.true&order=branch_id,sort",{headers:{apikey:K,Authorization:"Bearer "+K}})
+  var rooms=[];
+  fetch(SB+"/rest/v1/rooms?select=id,name,seats,amenities,branch_id,sort&active=eq.true&order=branch_id,sort",{headers:{apikey:K,Authorization:"Bearer "+K}})
     .then(function(r){return r.json()}).then(function(rs){
       if(!rs||!rs.length)throw 0;
       rooms=rs;
@@ -79,12 +79,12 @@
         var where=FLOORS[r.branch_id]||("Branch "+r.branch_id);
         var am=(r.amenities||[]).map(function(a){return "<li>"+esc(a)+"</li>"}).join("");
         return '<div class="card"><p class="label" style="color:var(--soft)">'+esc(where)+'</p><h3 style="margin-top:6px">'+esc(r.name)+'</h3>'+
-          '<p class="rrate">\u20B9'+(r.hourly_rate_paise/100).toLocaleString("en-IN")+' <small>per hour</small></p>'+
+          '<p class="rrate" style="font-size:22px">Price on request</p>'+
           '<p>Seats '+r.seats+'</p>'+(am?'<ul class="ticks">'+am+'</ul>':'')+
           '<p style="margin-top:12px"><a href="#roomEnq" data-room="'+r.id+'">Enquire about this room \u2192</a></p></div>';
       }).join("");
       var sel=document.getElementById("rf-room");
-      sel.innerHTML=rs.map(function(r){rates[r.id]=r.hourly_rate_paise/100;return '<option value="'+r.id+'">'+esc(r.name)+' \u00B7 '+esc(FLOORS[r.branch_id]||"")+' \u00B7 seats '+r.seats+'</option>'}).join("");
+      sel.innerHTML=rs.map(function(r){return '<option value="'+r.id+'">'+esc(r.name)+' \u00B7 '+esc(FLOORS[r.branch_id]||"")+' \u00B7 seats '+r.seats+'</option>'}).join("");
       document.getElementById("roomCards").addEventListener("click",function(e){
         var a=e.target.closest("[data-room]");if(!a)return;sel.value=a.dataset.room;sel.dispatchEvent(new Event("change"));
       });
@@ -96,9 +96,7 @@
   var f=document.getElementById("rf"),out=document.getElementById("rf-out"),btn=document.getElementById("rf-btn");
   var d=new Date(Date.now()+5.5*3600e3);document.getElementById("rf-date").min=d.toISOString().slice(0,10);
   function est(){
-    var id=document.getElementById("rf-room").value,h=document.getElementById("rf-hours").value,r=rates[id];
-    var n={ "Half day":4, "Full day":8 }[h]||Number(h)||1;
-    document.getElementById("rf-est").textContent=r?("About \u20B9"+(r*n).toLocaleString("en-IN")+" for "+(h==="Half day"?"a half day":h==="Full day"?"a full day":h+(h==="1"?" hour":" hours"))+". We\u2019ll confirm the total before you pay."):"";
+    document.getElementById("rf-est").textContent="We\u2019ll confirm availability and the price for your slot before anything is charged.";
   }
   ["rf-room","rf-hours"].forEach(function(id){document.getElementById(id).addEventListener("change",est)});
   f.addEventListener("submit",function(e){
@@ -114,7 +112,7 @@
     fetch(SB+"/functions/v1/site-forms",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()})
       .then(function(r){if(!r.ok)throw new Error(r.status);
         out.style.color="var(--sienna)";
-        out.innerHTML="Thanks \u2014 your enquiry is with our front desk. We\u2019ll call you on +91 "+phone+" to confirm the room and the total. Prefer WhatsApp? <a href=\"https://wa.me/919130567291\">Message us</a>.";
+        out.innerHTML="Thanks \u2014 your enquiry is with our front desk. We\u2019ll call you on +91 "+phone+" to confirm the room and the price. Prefer WhatsApp? <a href=\"https://wa.me/919130567291\">Message us</a>.";
         f.querySelectorAll("input[type=text],input[type=tel],textarea").forEach(function(i){i.value=""});
         btn.textContent="Enquiry sent";
       })
