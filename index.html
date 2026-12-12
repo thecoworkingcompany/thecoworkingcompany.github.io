@@ -622,8 +622,8 @@ footer .fine{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--band-
 /* ---------- Brand tiles motif (from the signage) ---------- */
 .tiles{position:absolute;pointer-events:none;inset:auto 0 0 auto;width:min(46vw,520px);height:180px;overflow:hidden;opacity:.9}
 .tiles i{position:absolute;width:46px;height:46px;transform:rotate(var(--r));background:var(--c)}
-@media (prefers-reduced-motion:no-preference){.tiles i{animation:tumble 9s ease-in-out infinite alternate;animation-delay:var(--d)}}
-@keyframes tumble{to{transform:rotate(calc(var(--r) + 14deg)) translateY(-6px)}}
+@media (prefers-reduced-motion:no-preference){.tiles i{animation:tumble 26s ease-in-out infinite alternate;animation-delay:var(--d)}}
+@keyframes tumble{to{transform:rotate(calc(var(--r) + 4deg)) translateY(-2px)}}
 
 /* ---------- Spaces: editorial gallery ---------- */
 .spaces{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:48px}
@@ -2251,26 +2251,29 @@ footer{position:relative;overflow:hidden}
     var COLS=["#C9503F","#879587","#164257","#BFCAD6","#8B5143","#E9A23B"];
     var tiles=[];
     function size(){W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-    function make(){tiles=[];var count=W<700?9:16;for(var i=0;i<count;i++){tiles.push({x:Math.random()*W,y:Math.random()*H,s:14+Math.random()*(W<700?26:44),r:Math.random()*6.28,vr:(Math.random()-.5)*.004,vy:-(.12+Math.random()*.28),vx:(Math.random()-.5)*.12,c:COLS[i%COLS.length],z:.4+Math.random()*.9,a:.18+Math.random()*.32})}}
-    size();make();
-    window.addEventListener("resize",function(){size();make()});
-    hero.addEventListener("pointermove",function(e){var b=hero.getBoundingClientRect();mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5});
-    var heroVisible=true;
-    new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting}).observe(hero);
-    (function tick(){
-      if(heroVisible&&!document.hidden){
-        ctx.clearRect(0,0,W,H);
-        var sy=window.scrollY;
-        tiles.forEach(function(t){
-          t.y+=t.vy*t.z;t.x+=t.vx;t.r+=t.vr;
-          if(t.y<-60){t.y=H+60;t.x=Math.random()*W}
-          if(t.x<-60)t.x=W+60;if(t.x>W+60)t.x=-60;
-          var px=t.x+mx*40*t.z,py=t.y+my*30*t.z-sy*.25*t.z;
-          ctx.save();ctx.translate(px,py);ctx.rotate(t.r+sy*.0015*t.z);ctx.globalAlpha=t.a;ctx.fillStyle=t.c;ctx.fillRect(-t.s/2,-t.s/2,t.s,t.s);ctx.restore();
-        });
+    // The tiles used to drift across the headline, which made the words hard to read.
+    // They are now a still composition, set in the margins either side of the text.
+    function make(){
+      tiles=[];
+      var count=W<700?6:11, textLeft=W<700?0.80:0.56, i=0, guard=0;
+      while(i<count && guard++<400){
+        var x=Math.random()*W, left=x/W;
+        if(left>0.04 && left<textLeft) continue;          // keep clear of the words
+        tiles.push({x:x, y:60+Math.random()*(H-140), s:16+Math.random()*(W<700?22:40),
+                    r:Math.random()*6.28, a:0.10+Math.random()*0.12,
+                    c:COLS[Math.floor(Math.random()*COLS.length)]});
+        i++;
       }
-      requestAnimationFrame(tick);
-    })();
+    }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      tiles.forEach(function(t){
+        ctx.save();ctx.translate(t.x,t.y);ctx.rotate(t.r);ctx.globalAlpha=t.a;ctx.fillStyle=t.c;
+        ctx.fillRect(-t.s/2,-t.s/2,t.s,t.s);ctx.restore();
+      });
+    }
+    size();make();draw();
+    var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){size();make();draw()},180)});
   }
 
   // ---- Scroll reveals ----
