@@ -1,0 +1,79 @@
+/* Phone refinements. Desktop is untouched: everything here is inside a phone media query.
+   The aim is fewer competing things on screen — one clear action at a time. */
+
+@media (max-width: 680px) {
+
+  /* The three worlds: keep the colours, lose the shouting. */
+  nav.modes {
+    gap: 4px !important;
+    padding: 6px 10px !important;
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, #000 88%, transparent);
+  }
+  nav.modes a {
+    padding: 5px 11px !important;
+    font-size: 11px !important;
+    letter-spacing: .08em !important;
+  }
+
+  /* The header carried Register and Book a tour; the bar at the bottom of the screen
+     already has both, so on a phone the header is just the logo and the sections. */
+  header.top .btn { display: none !important; }
+  header.top .wrap { padding-top: 12px !important; padding-bottom: 2px !important; }
+
+  /* Both scrolling rows get a soft edge so a cut-off word looks deliberate. */
+  .tabs {
+    -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, #000 90%, transparent);
+  }
+
+  /* Hero: one primary action across the width, the other two side by side under it. */
+  .hero { padding-top: 26px !important; }
+  .hero .actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero .actions .btn { min-height: 46px; font-size: 14px; padding: 12px 8px; width: auto; }
+  .hero .actions .btn.primary { grid-column: 1 / -1; min-height: 52px; font-size: 16px; }
+
+  /* The drifting shapes sit over the headline on a narrow screen. */
+  canvas.hero-canvas { opacity: .32; }
+
+  /* Floating WhatsApp button: smaller, clear of the action bar. */
+  .wa-fab { width: 46px !important; height: 46px !important; bottom: 74px !important; right: 14px !important; }
+  .wa-fab svg { width: 22px; height: 22px; }
+
+  /* The fixed bar at the bottom. */
+  .mbar .btn { min-height: 44px; font-size: 13px; padding: 10px 8px; }
+
+  /* Nothing should ever push the page sideways. */
+  img, video, canvas, iframe, pre, table { max-width: 100%; }
+  .wrap { overflow-x: clip; }
+
+  /* Forms: 16px keeps iOS from zooming when a field is tapped. */
+  input, select, textarea { font-size: 16px !important; }
+
+  /* Cards and panels sit a little tighter. */
+  .cards { gap: 14px; }
+  .card { padding: 18px; }
+  .frame { padding: 18px; }
+  .grid2 { gap: 26px; }
+  .two { grid-template-columns: 1fr !important; }
+
+  /* Headlines: large, but not so large that three words fill the screen. */
+  h1, .h1 { line-height: 1.02; }
+  h2, .h2 { line-height: 1.06; }
+  .lede { font-size: 17px; line-height: 1.55; }
+}
+
+/* Small phones (iPhone SE, older Androids). */
+@media (max-width: 380px) {
+  nav.modes a { padding: 5px 9px !important; font-size: 10px !important; }
+  .mbar .btn { font-size: 12px; padding: 10px 6px; }
+  .hero .actions .btn { font-size: 13px; }
+  .card, .frame { padding: 16px; }
+}
+
+/* Phones held sideways: the fixed bars eat a short screen. */
+@media (max-height: 460px) and (orientation: landscape) {
+  .mbar { display: none !important; }
+  .wa-fab { bottom: 14px !important; }
+  nav.modes { position: static !important; }
+}
