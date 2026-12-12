@@ -57,6 +57,25 @@
   .hero-canvas,.progress{display:none}
   .sp img,.ws .ph img{transform:none}
 }
+
+/* Compact menu for phones: every destination in one list, no sideways swiping */
+.menu-btn{display:none;align-items:center;gap:9px;background:none;border:1.5px solid var(--line,#2b3a44);color:inherit;font:600 14px/1 var(--sans);letter-spacing:.02em;padding:10px 14px;border-radius:999px;cursor:pointer}
+.menu-ico{display:inline-grid;gap:3px}
+.menu-ico i{display:block;width:16px;height:1.5px;background:currentColor}
+.site-menu{display:none}
+@media (max-width:760px){
+  .rooms-tabs{display:none!important}
+  .menu-btn{display:inline-flex}
+  .site-menu{display:block;position:fixed;inset:0;z-index:95;background:rgba(10,18,22,.72);backdrop-filter:blur(3px)}
+  .site-menu[hidden]{display:none}
+  .site-menu-in{position:absolute;left:0;right:0;top:0;max-height:88vh;overflow:auto;background:var(--ink,#0F2027);
+    border-bottom:1px solid rgba(255,255,255,.14);padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+    display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+  .site-menu .mi-h{grid-column:1/-1;margin:12px 0 2px;font:700 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.55}
+  .site-menu .mi-h:first-child{margin-top:0}
+  .site-menu a{display:block;padding:11px 2px;color:#F3EFE6;text-decoration:none;font:600 15px/1.2 var(--sans);border-bottom:1px solid rgba(255,255,255,.07)}
+  .site-menu a:active{opacity:.6}
+}
 </style><link rel="stylesheet" href="/mobile.css?v=2"></head><body><nav class="modes" aria-label="Choose your world" style="background:#F6F4EA;border-bottom:1px solid #DCD8C8;position:sticky;top:0;z-index:90;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:safe center;align-items:center;gap:6px;padding:9px 12px;white-space:nowrap;font:800 13px/1 Inter,system-ui,sans-serif;letter-spacing:.06em"><a href="/corporate/" style="background:#16405A;color:#EEF2F5;text-decoration:none;padding:10px 18px;border-radius:99px;">CORPORATE</a><a href="/startups/" style="background:#1E3A2F;color:#F7F3EA;text-decoration:none;padding:10px 18px;border-radius:99px;">STARTUPS</a><a href="/new-age/" style="background:#B4471A;color:#FFF6EC;text-decoration:none;padding:10px 18px;border-radius:99px;">NEW AGE</a><span style="width:1px;height:20px;background:#CFCBBB;margin:0 6px" aria-hidden="true"></span><a href="/community/" style="color:#E0703C;text-decoration:none;padding:10px 12px;">COCO COMMUNITY</a><a href="/break-catering/" style="color:#B4471A;text-decoration:none;padding:10px 12px;">BREAK CATERING</a><a href="/studio/" style="color:#123C51;text-decoration:none;padding:10px 12px;">OFFICE STUDIO</a><a href="/pay/" style="color:#123C51;text-decoration:none;padding:10px 12px;">PAY RENT</a><a href="/for-developers.html" style="color:#6E4128;text-decoration:none;padding:10px 12px;">LIST YOUR PROPERTY</a><a href="/app/#/sign-in" style="color:#1E3A2F;text-decoration:none;padding:10px 12px;">MEMBER LOGIN</a></nav><script>(function(){var n=document.querySelector("nav.modes");if(!n)return;function f(){var h=n.offsetHeight;document.documentElement.style.setProperty("--mb",h+"px");var e=n.nextElementSibling;while(e&&(e.tagName==="SCRIPT"||e.tagName==="STYLE"))e=e.nextElementSibling;[].slice.call(document.querySelectorAll("header,.top,nav")).forEach(function(x){if(x!==n&&getComputedStyle(x).position==="sticky"&&parseFloat(getComputedStyle(x).top)<h)x.style.top=h+"px"})}f();addEventListener("resize",f);addEventListener("load",f)})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://kedmkbgizyepxwftahmk.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com">
@@ -662,7 +681,33 @@ footer{position:relative;overflow:hidden}
 <header class="top">
   <div class="wrap">
     <a href="#home" aria-label="The Coworking Company home"><img class="logo" src="assets/wordmark.png" alt="The Coworking Company" width="120" height="46"></a>
-    <nav class="rooms-nav" aria-label="Sections"><div class="rooms-tabs" role="tablist" aria-label="Sections"><a role="tab" href="#home" data-room="home">Home</a><a role="tab" href="#fit" data-room="fit">Find your fit</a><a role="tab" href="#workspaces" data-room="workspaces">Workspaces</a><a role="tab" href="#app" data-room="app">Member app</a><a role="tab" href="#locations" data-room="locations">Locations</a><a role="tab" href="#break" data-room="break" class="break-link">BREΛK</a><a role="tab" href="#about" data-room="about">About us</a><a role="tab" href="#faq" data-room="faq">FAQ</a><span class="room-frame" aria-hidden="true"></span></div></nav>
+    <nav class="rooms-nav" aria-label="Sections"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">
+  <span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span> Menu
+</button>
+<div class="site-menu" id="siteMenu" hidden="">
+  <div class="site-menu-in">
+    <p class="mi-h">Sections</p>
+    <a href="#workspaces">Workspaces</a>
+    <a href="#locations">Locations</a>
+    <a href="#fit">Find your fit</a>
+    <a href="#app">Member app</a>
+    <a href="#break">BRE&#923;K</a>
+    <a href="#about">About us</a>
+    <a href="#faq">FAQ</a>
+    <p class="mi-h">Book</p>
+    <a href="#tour">Book a tour</a>
+    <a href="#daypass">Day pass &#183; &#8377;799</a>
+    <a href="/meeting-rooms-nagpur.html">Meeting rooms</a>
+    <p class="mi-h">More</p>
+    <a href="/community/">The CoCo Community</a>
+    <a href="/break-catering/">BREAK catering</a>
+    <a href="/studio/">Office Studio</a>
+    <a href="/pay/">Pay rent</a>
+    <a href="/for-developers.html">List your property</a>
+    <a href="/app/#/sign-in">Member login</a>
+  </div>
+</div>
+<div class="rooms-tabs" role="tablist" aria-label="Sections"><a role="tab" href="#home" data-room="home">Home</a><a role="tab" href="#fit" data-room="fit">Find your fit</a><a role="tab" href="#workspaces" data-room="workspaces">Workspaces</a><a role="tab" href="#app" data-room="app">Member app</a><a role="tab" href="#locations" data-room="locations">Locations</a><a role="tab" href="#break" data-room="break" class="break-link">BREΛK</a><a role="tab" href="#about" data-room="about">About us</a><a role="tab" href="#faq" data-room="faq">FAQ</a><span class="room-frame" aria-hidden="true"></span></div></nav>
     <div style="display:flex;gap:10px;align-items:center">
       <a class="btn" href="/app/#/sign-in" data-track="Member login (header)">Member login</a>
       <a class="btn primary tour-cta" href="#tour" data-room="tour">Book a tour</a>
@@ -781,7 +826,7 @@ footer{position:relative;overflow:hidden}
       <div class="row" style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn" href="/day-pass-nagpur.html">Day pass &#183; &#8377;799</a>
         <a class="btn" href="/meeting-rooms-nagpur.html">Meeting rooms</a>
-        <a class="btn" href="#workspaces">Get a managed office proposal</a>
+        <a class="btn" href="#tour" data-ws="The Headquarters (fully managed)" data-track="Managed office proposal">Get a managed office proposal</a>
       </div>
     </div>
   </section><section class="index" id="index" aria-labelledby="index-h"><div class="wrap"><h2 class="h2" id="index-h">Step inside.</h2><p class="lede" style="margin-top:18px">Every part of The Coworking Company, one room at a time.</p><ol class="index-list" id="indexList"></ol></div></section><section id="spaces">
@@ -1663,6 +1708,10 @@ footer{position:relative;overflow:hidden}
       .then(function(){btn.disabled=false;btn.textContent="Request a tour";out.hidden=false;out.scrollIntoView({block:"nearest"});});
   });
   document.addEventListener("click",function(e){
+    var w=e.target.closest("[data-ws]");
+    if(w){var ws=document.getElementById("f-ws");
+      if(ws){for(var j=0;j<ws.options.length;j++)if(ws.options[j].text===w.dataset.ws)ws.selectedIndex=j;
+        ws.dispatchEvent(new Event("change",{bubbles:true}));}}
     var a=e.target.closest("[data-br]");if(!a)return;
     var sel=document.getElementById("f-br");if(!sel)return;
     for(var i=0;i<sel.options.length;i++)if(sel.options[i].text===a.dataset.br)sel.selectedIndex=i;
@@ -1687,6 +1736,21 @@ footer{position:relative;overflow:hidden}
     } else setTimeout(start,1500);
     var snd=document.getElementById("sound");if(snd)snd.addEventListener("click",start,{once:true});
     v.addEventListener("click",start,{once:true});
+  })();
+
+  // ---- Phone menu ----
+  (function(){
+    var b=document.getElementById("menuBtn"), m=document.getElementById("siteMenu");
+    if(!b||!m)return;
+    function open(v){
+      m.hidden=!v;b.setAttribute("aria-expanded",v?"true":"false");
+      document.documentElement.style.overflow=v?"hidden":"";
+      if(v){var f=m.querySelector("a");if(f)f.focus()}
+    }
+    b.addEventListener("click",function(){open(m.hidden)});
+    m.addEventListener("click",function(e){ if(e.target===m||e.target.closest("a")) open(false); });
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden){open(false);b.focus()}});
+    window.addEventListener("resize",function(){if(innerWidth>760&&!m.hidden)open(false)});
   })();
   document.getElementById("copyMsg").addEventListener("click",function(){copy(document.getElementById("msg").textContent,this)});
 
