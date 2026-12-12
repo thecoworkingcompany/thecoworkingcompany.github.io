@@ -738,7 +738,53 @@ footer{position:relative;overflow:hidden}
       <div class="stat"><div class="n">24+</div><div class="t">Businesses on board</div></div>
       <div class="stat"><div class="n">2023</div><div class="t">Founded in Nagpur</div></div>
     </div>
-  </div><section class="index" id="index" aria-labelledby="index-h"><div class="wrap"><h2 class="h2" id="index-h">Step inside.</h2><p class="lede" style="margin-top:18px">Every part of The Coworking Company, one room at a time.</p><ol class="index-list" id="indexList"></ol></div></section><section id="spaces">
+  </div><section id="where" style="padding-top:clamp(40px,6vw,72px)">
+    <div class="wrap">
+      <p class="label">Where you'd work</p>
+      <h2 class="h2" style="margin-top:18px">Five branches.<br>Three addresses in Nagpur.</h2>
+      <p class="lede" style="margin-top:20px">Most seats are <b>&#8377;7,000&#8211;8,000 per seat, per month</b>, with electricity, leased-line internet, power backup, parking and tea &amp; coffee included. Private cabins and managed floors are quoted on the space.</p>
+      <div class="locs" style="margin-top:34px">
+        <article class="loc frame">
+          <span class="num">01</span>
+          <h3>Dharampeth</h3>
+          <span class="floors">Branch 1 &#183; 4th floor</span>
+          <address>C Square 241, Mata Mandir Road, Khare Town</address>
+          <ul class="ticks" style="margin-top:14px"><li>Dedicated desks and private cabins</li><li>Meeting room for 6</li><li>Parking and power backup</li></ul>
+          <div class="row" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn primary" href="#tour" data-br="Dharampeth">Book a tour here</a>
+            <a class="btn" href="/branches/dharampeth.html">Photos &amp; map</a>
+          </div>
+        </article>
+        <article class="loc frame">
+          <span class="num">02</span>
+          <h3>Dev Nagar</h3>
+          <span class="floors">Branch 2 &#183; 4th &amp; 5th floor</span>
+          <address>JK Heights, Ajni Square, Deo Nagar</address>
+          <ul class="ticks" style="margin-top:14px"><li>Dedicated desks and private cabins</li><li>Meeting room for 6</li><li>Parking and power backup</li></ul>
+          <div class="row" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn primary" href="#tour" data-br="Dev Nagar">Book a tour here</a>
+            <a class="btn" href="/branches/dev-nagar.html">Photos &amp; map</a>
+          </div>
+        </article>
+        <article class="loc frame">
+          <span class="num">03&#183;04&#183;05</span>
+          <h3>Orange City Mall 1</h3>
+          <span class="floors">Branches 3, 4 &amp; 5 &#183; 4th, 6th &amp; 8th floor</span>
+          <address>Jai Prakash Nagar, Somalwada</address>
+          <ul class="ticks" style="margin-top:14px"><li>Desks, cabins and managed floors</li><li>Boardroom for 12, conference room for 8</li><li>BRE&#923;K caf&#233; on the 4th floor</li><li>Day passes, 10am&#8211;7pm Mon&#8211;Sat</li></ul>
+          <div class="row" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn primary" href="#tour" data-br="Orange City Mall 1">Book a tour here</a>
+            <a class="btn" href="/branches/orange-city-mall.html">Photos &amp; map</a>
+          </div>
+        </article>
+      </div>
+      <div class="row" style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="/day-pass-nagpur.html">Day pass &#183; &#8377;799</a>
+        <a class="btn" href="/meeting-rooms-nagpur.html">Meeting rooms</a>
+        <a class="btn" href="#workspaces">Get a managed office proposal</a>
+      </div>
+    </div>
+  </section><section class="index" id="index" aria-labelledby="index-h"><div class="wrap"><h2 class="h2" id="index-h">Step inside.</h2><p class="lede" style="margin-top:18px">Every part of The Coworking Company, one room at a time.</p><ol class="index-list" id="indexList"></ol></div></section><section id="spaces">
     <div class="wrap">
       <p class="label">Inside The Coworking Company</p>
       <h2 class="h2" style="margin-top:18px">Beyond desks and Wi‑Fi.</h2>
@@ -1610,6 +1656,12 @@ footer{position:relative;overflow:hidden}
         head.textContent="Thanks, "+g("f-name").split(" ")[0]+". Your tour request has reached our team. We'll call you on "+g("f-phone")+" to confirm a time. Want a quicker reply? Send it on WhatsApp too.";})
       .catch(function(){head.textContent="We couldn't send that just now. Send your request on WhatsApp instead, or copy it into an email to info@thecoworkingcompany.in.";})
       .then(function(){btn.disabled=false;btn.textContent="Request a tour";out.hidden=false;out.scrollIntoView({block:"nearest"});});
+  });
+  document.addEventListener("click",function(e){
+    var a=e.target.closest("[data-br]");if(!a)return;
+    var sel=document.getElementById("f-br");if(!sel)return;
+    for(var i=0;i<sel.options.length;i++)if(sel.options[i].text===a.dataset.br)sel.selectedIndex=i;
+    sel.dispatchEvent(new Event("change",{bubbles:true}));
   });
   document.getElementById("copyMsg").addEventListener("click",function(){copy(document.getElementById("msg").textContent,this)});
 
