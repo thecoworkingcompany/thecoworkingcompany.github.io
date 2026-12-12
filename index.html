@@ -2252,28 +2252,37 @@ footer{position:relative;overflow:hidden}
     var tiles=[];
     function size(){W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
     // The tiles used to drift across the headline, which made the words hard to read.
-    // They are now a still composition, set in the margins either side of the text.
+    // They now sit still, and never where the text is.
     function make(){
       tiles=[];
-      var count=W<700?6:11, textLeft=W<700?0.80:0.56, i=0, guard=0;
-      while(i<count && guard++<400){
-        var x=Math.random()*W, left=x/W;
-        if(left>0.04 && left<textLeft) continue;          // keep clear of the words
-        tiles.push({x:x, y:60+Math.random()*(H-140), s:16+Math.random()*(W<700?22:40),
-                    r:Math.random()*6.28, a:0.10+Math.random()*0.12,
-                    c:COLS[Math.floor(Math.random()*COLS.length)]});
+      var hb=hero.getBoundingClientRect(), keep=[];
+      hero.querySelectorAll("h1,h2,p,.actions,.label").forEach(function(el){
+        var r=el.getBoundingClientRect();
+        if(r.width&&r.height)keep.push({l:r.left-hb.left-20,t:r.top-hb.top-20,r:r.right-hb.left+20,b:r.bottom-hb.top+20});
+      });
+      function clash(x,y,sz){
+        var h=sz/1.4;
+        for(var k=0;k<keep.length;k++){var z=keep[k];
+          if(x+h>z.l&&x-h<z.r&&y+h>z.t&&y-h<z.b)return true;}
+        return false;
+      }
+      var count=W<700?5:10, i=0, guard=0;
+      while(i<count&&guard++<600){
+        var sz=16+Math.random()*(W<700?20:38), x=Math.random()*W, y=50+Math.random()*(H-120);
+        if(clash(x,y,sz))continue;
+        tiles.push({x:x,y:y,s:sz,r:Math.random()*6.28,a:0.10+Math.random()*0.10,c:COLS[Math.floor(Math.random()*COLS.length)]});
         i++;
       }
     }
-    function draw(){
+    function paint(){
       ctx.clearRect(0,0,W,H);
       tiles.forEach(function(t){
         ctx.save();ctx.translate(t.x,t.y);ctx.rotate(t.r);ctx.globalAlpha=t.a;ctx.fillStyle=t.c;
         ctx.fillRect(-t.s/2,-t.s/2,t.s,t.s);ctx.restore();
       });
     }
-    size();make();draw();
-    var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){size();make();draw()},180)});
+    size();make();paint();
+    var rzt;window.addEventListener("resize",function(){clearTimeout(rzt);rzt=setTimeout(function(){size();make();paint()},180)});
   }
 
   // ---- Scroll reveals ----
