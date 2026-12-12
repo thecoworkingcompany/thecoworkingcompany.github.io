@@ -3147,7 +3147,11 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var FLOW=true;                      // one scrolling page rather than switching rooms
   if(FLOW)document.documentElement.classList.add("flow");
-  function headH(){return (header?header.offsetHeight:0)+10}
+  function headH(){
+    var h=header?header.offsetHeight:0, m=document.querySelector("nav.modes");
+    if(m&&getComputedStyle(m).position==="sticky")h+=m.offsetHeight;
+    return h+12;
+  }
 
   // Home: index of rooms, with a framed photo that follows the pointer
   var list=document.getElementById("indexList");
@@ -3200,8 +3204,9 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
       placeFrame();
       var tgt=opts.el||pane;
       if(first&&room==="home"&&!opts.el)return;        // landing on the page: leave the scroll alone
-      var top=tgt.getBoundingClientRect().top+window.scrollY-headH();
-      window.scrollTo({top:Math.max(0,top),behavior:(first||reduce)?"auto":"smooth"});
+      var top=Math.max(0,tgt.getBoundingClientRect().top+window.scrollY-headH());
+      var far=Math.abs(top-window.scrollY)>innerHeight*2;   // a long jump should not crawl
+      window.scrollTo({top:top,behavior:(first||reduce||far)?"auto":"smooth"});
       return;
     }
     var changed=room!==current;
