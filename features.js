@@ -13,7 +13,7 @@
   function el(html){var d=document.createElement("div");d.innerHTML=html.trim();return d.firstChild}
   function istToday(){return new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10)}
   function niceDate(d){return new Date(d+"T00:00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
-  var BRANCHES=[[1,"Dharampeth","C Square 241, Mata Mandir Road, Khare Town, Dharampeth, Nagpur 440010"],[2,"Dev Nagar","JK Heights, Ajni Square, Deo Nagar, Nagpur 440015"],[3,"Orange City Mall 1 · 4th floor","Orange City Mall 1, Jai Prakash Nagar, Somalwada, Nagpur 440025"],[4,"Orange City Mall 1 · 6th floor","Orange City Mall 1, Jai Prakash Nagar, Somalwada, Nagpur 440025"],[5,"Orange City Mall 1 · 8th floor","Orange City Mall 1, Jai Prakash Nagar, Somalwada, Nagpur 440025"]];
+  var BRANCHES=[[1,"Dharampeth","C Square 241, Mata Mandir Road, Khare Town, Dharampeth, Nagpur 440010"],[2,"Dev Nagar","JK Heights, Ajni Square, Deo Nagar, Nagpur 440015"],[3,"Orange City Mall 1, London Street · 4th floor","Orange City Mall 1, London Street, Jai Prakash Nagar, Somalwada, Nagpur 440025"],[4,"Orange City Mall 1, London Street · 6th floor","Orange City Mall 1, London Street, Jai Prakash Nagar, Somalwada, Nagpur 440025"],[5,"Orange City Mall 1, London Street · 8th floor","Orange City Mall 1, London Street, Jai Prakash Nagar, Somalwada, Nagpur 440025"]];
   function branchName(id){var b=BRANCHES.filter(function(x){return x[0]==id})[0];return b?b[1]:""}
   function branchAddr(id){var b=BRANCHES.filter(function(x){return x[0]==id})[0];return b?b[2]:""}
 
