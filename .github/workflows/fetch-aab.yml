@@ -1,0 +1,16 @@
+name: fetch-aab
+on:
+  workflow_dispatch:
+    inputs:
+      url: {required: true}
+      name: {required: true}
+permissions: {contents: write}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p tmpdl && curl -fsSL "${{ inputs.url }}" -o "tmpdl/${{ inputs.name }}" && ls -la tmpdl
+          git config user.name tcc-bot && git config user.email info@thecoworkingcompany.in
+          git add tmpdl && git commit -m "Temporary: Android build (removed right after)" && git push
