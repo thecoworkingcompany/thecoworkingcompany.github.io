@@ -47,6 +47,11 @@
   img, video, canvas, iframe, pre, table { max-width: 100%; }
   .wrap { overflow-x: clip; }
 
+  /* Comfortable thumbs: small links get real height without changing how they look. */
+  nav.modes a { min-height: 32px; display: inline-flex; align-items: center; }
+  footer .meta a, .meta a { display: inline-block; padding: 7px 0; }
+  .fx-lang a { display: inline-block; padding: 8px 6px; }
+
   /* Forms: 16px keeps iOS from zooming when a field is tapped. */
   input, select, textarea { font-size: 16px !important; }
 
