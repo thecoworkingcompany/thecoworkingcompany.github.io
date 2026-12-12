@@ -1860,6 +1860,10 @@ footer{position:relative;overflow:hidden}
       var V="0.170.0",base="https://cdn.jsdelivr.net/npm/three@"+V;
       var ok=(function(){try{var c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"))}catch(e){return false}})();
       if(!ok)return;
+      // three.js is ~1 MB: fetch it only when the planner is actually on screen
+      var started=false;
+      function loadThree(){
+        if(started)return;started=true;
       Promise.all([import(base+"/+esm"),import(base+"/examples/jsm/geometries/RoundedBoxGeometry.js/+esm"),import(base+"/examples/jsm/environments/RoomEnvironment.js/+esm")]).then(function(m){
         var T=m[0],RBG=m[1].RoundedBoxGeometry,RoomEnv=m[2].RoomEnvironment;
         var old=document.getElementById("pl3d"),cvs=document.createElement("canvas");
@@ -2001,6 +2005,13 @@ footer{position:relative;overflow:hidden}
         }catch(e){}
         render();
       }).catch(function(){});
+      }
+      var pv=document.querySelector('.pl-view[data-view="3d"]')||document.getElementById("pl3d");
+      if("IntersectionObserver" in window&&pv){
+        var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();loadThree()}})},{rootMargin:"300px"});
+        io.observe(pv);
+        document.addEventListener("click",function(e){if(e.target.closest('[href="#design"],[data-plview]'))loadThree()},{passive:true});
+      } else loadThree();
     })();
     // ---------- shared UI ----------
     var views=document.querySelectorAll(".pl-view"),tabs=document.querySelectorAll("[data-plview]");
