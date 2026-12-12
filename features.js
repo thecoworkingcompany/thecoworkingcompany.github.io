@@ -147,6 +147,9 @@
       if(fromPayU&&history.replaceState)history.replaceState(null,"",location.pathname+location.hash);
     }).catch(function(){store("tcc-daypass",null)});
     // a quick button in the hero area for walk-ins
+    // the section is built after the page has already routed, so a direct link to #daypass
+    // (from another page, the app or a message) needs the router told again
+    if(location.hash==="#daypass")setTimeout(function(){window.dispatchEvent(new HashChangeEvent("hashchange"))},0);
     var mbar=document.querySelector(".mbar");if(mbar&&!mbar.querySelector('[href="#daypass"]')){var a=el('<a class="btn" href="#daypass" data-track="Day pass (bar)">Day pass</a>');mbar.insertBefore(a,mbar.firstChild)}
   });
 
