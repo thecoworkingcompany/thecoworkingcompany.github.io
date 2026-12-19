@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get the member app · The Coworking Company</title>
+<meta name="description" content="Download The Coworking Company member app for iPhone or Android.">
+<link rel="canonical" href="https://thecoworkingcompany.in/get-app.html">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/assets/favicon-48.png">
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;800&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#123C51;color:#F6F4EA;font-family:'Familjen Grotesk',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:28px}
+.card{max-width:520px;width:100%;text-align:center}
+img.mark{width:min(260px,70vw);height:auto;margin-bottom:28px}
+h1{font-family:'Darker Grotesque',sans-serif;font-weight:800;font-size:clamp(44px,12vw,66px);line-height:.88;margin:0 0 14px}
+p{margin:0 0 22px;font-size:17px;line-height:1.5;color:#CFE0E8}
+a.btn{display:block;background:#F6F4EA;color:#123C51;text-decoration:none;font-weight:600;font-size:18px;padding:17px 20px;border-radius:99px;margin:0 0 12px}
+a.ghost{display:inline-block;margin-top:14px;color:#9FC0CD;font-size:15px}
+.note{font-size:14px;color:#9FC0CD;margin-top:20px}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="mark" src="/assets/wordmark.png" alt="The Coworking Company" style="filter:brightness(0) invert(1)">
+  <h1>Get the member app</h1>
+  <p id="lead">Book meeting rooms, order BRE&#923;K to your desk, send your rent transfer proof, bring guests and see what's on &#8212; all from your phone.</p>
+  <a class="btn" id="ios" href="https://apps.apple.com/in/app/id6839205241">Download for iPhone</a>
+  <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=in.thecoworkingcompany.app">Download for Android</a>
+  <a class="ghost" href="/app/">Or open the web app in this browser &#8594;</a>
+  <p class="note">New here? Register in the app, then tell reception your name &#8212; we link you to your company the same day.</p>
+</main>
+<script>
+(function(){
+  var ua=navigator.userAgent||"";
+  var ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var android=/Android/.test(ua);
+  if(!ios&&!android)return;                 // desktop: show both, send nobody
+  var url=document.getElementById(ios?"ios":"android").href;
+  document.getElementById("lead").textContent="Taking you to the "+(ios?"App Store":"Play Store")+"\u2026";
+  setTimeout(function(){location.replace(url)},350);
+})();
+</script>
+</body>
+</html>
