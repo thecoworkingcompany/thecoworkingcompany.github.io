@@ -34,8 +34,14 @@
   </div>
   <form class="frame" id="rf" novalidate>
     <input type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <div id="rf-chosen" hidden="" style="border:1.5px solid var(--tomato);padding:14px 16px;margin-bottom:4px">
+      <p class="label" style="color:var(--soft);margin:0">You're asking about</p>
+      <p id="rf-chosen-name" style="margin:6px 0 0;font:600 18px/1.25 var(--sans)"></p>
+      <p id="rf-chosen-meta" style="margin:4px 0 0;color:var(--soft);font-size:15px"></p>
+    </div>
     <label for="rf-room">Room</label>
     <select id="rf-room" name="room" required></select>
+    <p id="rf-pick" hidden="" style="margin:8px 0 0;color:var(--tomato);font-size:15px">That room link is out of date &#8212; choose a room above and we'll take it from there.</p>
     <div class="two">
       <div><label for="rf-date">Date</label><input id="rf-date" name="date" type="date" required></div>
       <div><label for="rf-time">Start time</label><input id="rf-time" name="time" type="time" step="1800" required></div>
@@ -81,12 +87,32 @@
         return '<div class="card"><p class="label" style="color:var(--soft)">'+esc(where)+'</p><h3 style="margin-top:6px">'+esc(r.name)+'</h3>'+
           '<p class="rrate" style="font-size:22px">Price on request</p>'+
           '<p>Seats '+r.seats+'</p>'+(am?'<ul class="ticks">'+am+'</ul>':'')+
-          '<p style="margin-top:12px"><a href="#roomEnq" data-room="'+r.id+'">Enquire about this room \u2192</a></p></div>';
+          '<p style="margin-top:12px"><a href="?room='+encodeURIComponent(r.id)+'#roomEnq" data-room="'+r.id+'">Enquire about this room \u2192</a></p></div>';
       }).join("");
       var sel=document.getElementById("rf-room");
       sel.innerHTML=rs.map(function(r){return '<option value="'+r.id+'">'+esc(r.name)+' \u00B7 '+esc(FLOORS[r.branch_id]||"")+' \u00B7 seats '+r.seats+'</option>'}).join("");
+      function describe(){
+        var r=rooms.filter(function(x){return String(x.id)===String(sel.value)})[0],box=document.getElementById("rf-chosen");
+        if(!r){box.hidden=true;return}
+        document.getElementById("rf-chosen-name").textContent=r.name;
+        document.getElementById("rf-chosen-meta").textContent=(FLOORS[r.branch_id]||"")+" \u00B7 seats "+r.seats+((r.amenities&&r.amenities.length)?" \u00B7 "+r.amenities.join(", "):"");
+        box.hidden=false;
+      }
+      sel.addEventListener("change",describe);
+      // a room chosen in the app or on a card arrives as ?room=<id>
+      var want=new URLSearchParams(location.search).get("room")||(location.hash.indexOf("room-")===1?location.hash.slice(6):"");
+      if(want){
+        var found=rs.filter(function(r){return String(r.id)===String(want)})[0];
+        if(found){sel.value=String(found.id);}
+        else{document.getElementById("rf-pick").hidden=false;}
+      }
+      describe();
       document.getElementById("roomCards").addEventListener("click",function(e){
-        var a=e.target.closest("[data-room]");if(!a)return;sel.value=a.dataset.room;sel.dispatchEvent(new Event("change"));
+        var a=e.target.closest("[data-room]");if(!a)return;
+        e.preventDefault();
+        sel.value=a.dataset.room;sel.dispatchEvent(new Event("change"));
+        history.replaceState(null,"","?room="+encodeURIComponent(a.dataset.room)+"#roomEnq");
+        document.getElementById("roomEnq").scrollIntoView({behavior:"smooth",block:"start"});
       });
       est();
     }).catch(function(){
@@ -109,6 +135,7 @@
     var sel=document.getElementById("rf-room"),body=new URLSearchParams(new FormData(f));
     body.set("form-name","room");body.set("phone","+91"+phone);
     body.set("room",sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].text:sel.value);
+    body.set("room_id",sel.value);
     fetch(SB+"/functions/v1/site-forms",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()})
       .then(function(r){if(!r.ok)throw new Error(r.status);
         out.style.color="var(--sienna)";

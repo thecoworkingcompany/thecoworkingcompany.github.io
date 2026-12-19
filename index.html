@@ -1470,8 +1470,8 @@ footer{position:relative;overflow:hidden}
         <label>Your name<input id="f-name" name="name" autocomplete="name" placeholder="Aarav Deshmukh" required=""></label>
         <label>Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91" required=""></label>
         <label>Team size
-          <select id="f-size" name="size"><option>1</option><option>2–5</option><option selected="">6–10</option><option>11–25</option><option>26–50</option><option>50+</option></select></label>
-        <label>Workspace <span style="font-weight:400;letter-spacing:0;color:var(--soft)">· optional</span>
+          <select id="f-size" name="size"><option value="" selected="">Choose…</option><option>1</option><option>2–5</option><option>6–10</option><option>11–25</option><option>26–50</option><option>50+</option></select></label>
+        <label>Workspace <a href="#fit" style="font-weight:400;letter-spacing:0;text-transform:none;font-size:13px">Help me choose</a>
           <select id="f-ws" name="ws"><option>Orbit (dedicated desk)</option><option>The Cabin (private cabin)</option><option selected="">The Constellation (8–10)</option><option>The Headquarters (fully managed)</option><option>Meeting rooms</option><option>Virtual office</option><option>Not sure yet</option></select></label>
         <label>Branch
           <select id="f-br" name="branch"><option>Any branch</option><option>Dharampeth</option><option>Dev Nagar</option><option>Orange City Mall 1, London Street</option></select></label>
@@ -1718,7 +1718,10 @@ footer{position:relative;overflow:hidden}
     err.hidden=true;
     var lines=["Hello The Coworking Company, I'd like to book a tour.","","Name: "+g("f-name")];
     if(g("f-co"))lines.push("Company: "+g("f-co"));
-    lines.push("Phone: "+g("f-phone"),"Team size: "+g("f-size"),"Workspace: "+g("f-ws"),"Branch: "+g("f-br"));
+    lines.push("Phone: "+g("f-phone"));
+    if(g("f-size"))lines.push("Team size: "+g("f-size"));
+    if(g("f-ws"))lines.push("Workspace: "+g("f-ws"));
+    if(g("f-br"))lines.push("Branch: "+g("f-br"));
     if(g("f-date"))lines.push("Preferred date: "+new Date(g("f-date")+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"}));
     if(g("f-note"))lines.push("","About our team: "+g("f-note"));
     var text=lines.join("\n");
