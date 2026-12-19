@@ -2591,7 +2591,7 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
 
   function loadMenu(){
     return Promise.all([
-      api("/rest/v1/menu_items?select=id,category,name,price_paise,is_new,available,sort&available=eq.true&order=sort.asc,name.asc"),
+      api("/rest/v1/menu_items?select=id,category,name,price_paise,is_new,available,sort,description&on_menu=eq.true&order=sort.asc"),
       api("/rest/v1/break_store?select=is_open,turn_on_time")
     ]).then(function(r){
       var rows=r[0]; if(!rows.length)throw new Error("empty");
@@ -2934,7 +2934,7 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
     var jobs=[rpc("pool_board").then(function(r){S.pools=r}).catch(function(){if(!S.pools)S.pools=[]}),
               rpc("last_call_board").then(function(r){S.last=r}).catch(function(){if(!S.last)S.last=[]})];
     if(me)jobs.push(rpc("my_break_wallet").then(function(r){S.wallet=r}).catch(function(){}));
-    if(!S.menu)jobs.push(call("/rest/v1/menu_items?select=id,category,name,price_paise&available=eq.true&order=sort.asc",undefined,"GET").then(function(r){S.menu=r}).catch(function(){S.menu=[]}));
+    if(!S.menu)jobs.push(call("/rest/v1/menu_items?select=id,category,name,price_paise&on_menu=eq.true&available=eq.true&order=sort.asc",undefined,"GET").then(function(r){S.menu=r}).catch(function(){S.menu=[]}));
     return Promise.all(jobs).then(render);
   }
   function toast(m,err){S.toast=m;S.toastErr=!!err;render();clearTimeout(toast.t);toast.t=setTimeout(function(){S.toast="";render()},err?7000:4500)}
