@@ -85,11 +85,27 @@
 
 /* One continuous page: every section is on screen, the tabs become jump links */
 .flow .pane{display:block!important;animation:none!important}
+.hero-shot{margin:0;position:relative;align-self:stretch;min-height:440px;overflow:hidden}
+.hero-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-nums{display:flex;gap:40px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(237,235,222,.16);flex-wrap:wrap}
+.hero-nums b{display:block;font-family:Fraunces,Georgia,serif;font-weight:300;font-size:32px;line-height:1.05;letter-spacing:-.01em}
+.hero-nums span{display:block;margin-top:3px;font-size:13px;color:#8FA6B2;letter-spacing:.01em}
+@media(max-width:860px){.hero-shot{min-height:300px}.hero-nums{gap:26px;margin-top:30px}.hero-nums b{font-size:26px}}
+.dd{position:relative;display:inline-flex}
+.dd-btn{appearance:none;background:none;border:0;padding:9px 12px;font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
+.dd-btn::after{content:"";display:inline-block;width:5px;height:5px;margin-left:7px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.65}
+.dd-btn[aria-expanded="true"]{color:var(--tomato)}
+.dd-menu{position:absolute;top:calc(100% + 8px);left:0;z-index:120;min-width:210px;display:flex;flex-direction:column;background:#0D1F2A;border:1px solid rgba(237,235,222,.22);padding:6px 0;box-shadow:0 18px 44px rgba(0,0,0,.42)}
+.dd-menu[hidden]{display:none}
+.dd-menu a{padding:11px 18px;white-space:nowrap;font-size:15px;letter-spacing:.01em}
+.dd-menu a:hover,.dd-menu a:focus-visible{background:rgba(245,99,74,.16);color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--tomato);outline-offset:3px}
+
 .flow .pane{scroll-margin-top:132px}
 .flow .next-room,.flow #index{display:none!important}
 .flow .pane + .pane{border-top:1px solid rgba(255,255,255,.07)}
 @media (max-width:760px){.flow .pane{scroll-margin-top:104px}}
-</style><link rel="stylesheet" href="/mobile.css?v=2"></head><body><nav class="modes" aria-label="Choose your world" style="background:#F6F4EA;border-bottom:1px solid #DCD8C8;position:sticky;top:0;z-index:90;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:safe center;align-items:center;gap:6px;padding:9px 12px;white-space:nowrap;font:800 13px/1 Inter,system-ui,sans-serif;letter-spacing:.06em"><span style="color:#6B6757;font-weight:700;letter-spacing:.14em;font-size:11px;padding-right:2px">WHO WE SERVE</span><a href="/corporate/" style="background:#16405A;color:#EEF2F5;text-decoration:none;padding:10px 18px;border-radius:99px;">CORPORATE</a><a href="/startups/" style="background:#1E3A2F;color:#F7F3EA;text-decoration:none;padding:10px 18px;border-radius:99px;">STARTUPS</a><a href="/new-age/" style="background:#B4471A;color:#FFF6EC;text-decoration:none;padding:10px 18px;border-radius:99px;">NEW AGE</a><span style="width:1px;height:20px;background:#CFCBBB;margin:0 6px" aria-hidden="true"></span><a href="/community/" style="color:#E0703C;text-decoration:none;padding:10px 12px;">COCO COMMUNITY</a><a href="/break-catering/" style="color:#B4471A;text-decoration:none;padding:10px 12px;">BREAK CATERING</a><a href="/studio/" style="color:#123C51;text-decoration:none;padding:10px 12px;">OFFICE STUDIO</a><a href="/pay/" style="color:#123C51;text-decoration:none;padding:10px 12px;">PAY RENT</a><a href="/for-developers.html" style="color:#6E4128;text-decoration:none;padding:10px 12px;">LIST YOUR PROPERTY</a><a href="/app/#/sign-in" style="color:#1E3A2F;text-decoration:none;padding:10px 12px;">MEMBER LOGIN</a></nav><script>(function(){var n=document.querySelector("nav.modes");if(!n)return;function f(){var h=n.offsetHeight;document.documentElement.style.setProperty("--mb",h+"px");var e=n.nextElementSibling;while(e&&(e.tagName==="SCRIPT"||e.tagName==="STYLE"))e=e.nextElementSibling;[].slice.call(document.querySelectorAll("header,.top,nav")).forEach(function(x){if(x!==n&&getComputedStyle(x).position==="sticky"&&parseFloat(getComputedStyle(x).top)<h)x.style.top=h+"px"})}f();addEventListener("resize",f);addEventListener("load",f)})();</script>
+</style><link rel="stylesheet" href="/mobile.css?v=2"></head><body><script>(function(){var n=document.querySelector("nav.modes");if(!n)return;function f(){var h=n.offsetHeight;document.documentElement.style.setProperty("--mb",h+"px");var e=n.nextElementSibling;while(e&&(e.tagName==="SCRIPT"||e.tagName==="STYLE"))e=e.nextElementSibling;[].slice.call(document.querySelectorAll("header,.top,nav")).forEach(function(x){if(x!==n&&getComputedStyle(x).position==="sticky"&&parseFloat(getComputedStyle(x).top)<h)x.style.top=h+"px"})}f();addEventListener("resize",f);addEventListener("load",f)})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://kedmkbgizyepxwftahmk.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -162,7 +178,7 @@ nav.main{gap:22px}
 
 /* hero */
 .hero{padding-block:clamp(40px,6vw,80px) clamp(56px,7vw,96px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:end}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:stretch}
 .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(64px,9.6vw,148px);line-height:.82;letter-spacing:-.02em}
 .hero h1 b{font-weight:600;display:block}
 .hero .lede{margin-top:28px}
@@ -721,7 +737,7 @@ footer{position:relative;overflow:hidden}
     <a href="/app/#/sign-in">Member login</a>
   </div>
 </div>
-<div class="rooms-tabs" role="tablist" aria-label="Sections"><a role="tab" href="#workspaces" data-room="workspaces">Workspaces</a><a role="tab" href="#locations" data-room="locations">Locations</a><a role="tab" href="/meeting-rooms-nagpur.html">Meeting rooms</a><a role="tab" href="/day-pass-nagpur.html">Day pass</a><a role="tab" href="#tour" data-room="tour">Book a tour</a><a role="tab" href="#fit" data-room="fit">Find your fit</a><a role="tab" href="#break" data-room="break" class="break-link">BREΛK</a><a role="tab" href="#app" data-room="app">Member app</a><a role="tab" href="#about" data-room="about">About us</a><a role="tab" href="#faq" data-room="faq">FAQ</a><span class="room-frame" aria-hidden="true"></span></div></nav>
+<div class="rooms-tabs" role="tablist" aria-label="Sections"><span class="dd"><button type="button" class="dd-btn" id="whoBtn" aria-expanded="false" aria-controls="whoMenu">Who we serve</button><span class="dd-menu" id="whoMenu" hidden=""><a href="/corporate/">Corporate</a><a href="/startups/">Startups</a><a href="/new-age/">New Age</a><a href="#fit">Find your fit</a></span></span><a role="tab" href="#workspaces" data-room="workspaces">Workspaces</a><a role="tab" href="#locations" data-room="locations">Locations</a><a role="tab" href="/meeting-rooms-nagpur.html">Meeting rooms</a><a role="tab" href="/day-pass-nagpur.html">Day pass</a><a role="tab" href="#tour" data-room="tour">Book a tour</a><a role="tab" href="#break" data-room="break" class="break-link">BREΛK</a><span class="room-frame" aria-hidden="true"></span></div></nav>
     <div style="display:flex;gap:10px;align-items:center">
       <a class="btn" href="/app/#/sign-in" data-track="Member login (header)">Member login</a>
       <a class="btn primary tour-cta" href="#tour" data-room="tour">Book a tour</a>
@@ -781,14 +797,15 @@ footer{position:relative;overflow:hidden}
           <a class="btn" href="#workspaces">See workspaces</a>
           <a class="btn" href="#design">Design your office</a>
         </div>
-      </div>
-      <div class="frame film reveal d2">
-        <video id="film" poster="assets/teaser-poster.jpg" muted="" loop="" playsinline="" preload="none" data-src="assets/teaser.mp4" aria-label="The Coworking Company brand film"></video>
-        <div class="cap">
-          <span>Brand film · 0:45</span>
-          <button type="button" id="sound" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5h3l4-3v10L5 9H2z" fill="currentColor"></path></svg><span>Play with sound</span></button>
+        <div class="hero-nums reveal d3">
+          <div><b>42,000</b><span>sq ft running today</span></div>
+          <div><b>110,000</b><span>more in the next six months</span></div>
+          <div><b>39</b><span>companies housed</span></div>
         </div>
       </div>
+      <figure class="hero-shot reveal d2">
+        <img src="assets/hd-reception.jpg" alt="The reception at The Coworking Company, Orange City Mall 1, London Street" width="1320" height="880" fetchpriority="high" decoding="async">
+      </figure>
     </div>
   </section><div class="stats">
     <div class="wrap">
@@ -1414,6 +1431,13 @@ footer{position:relative;overflow:hidden}
         <div class="phil"><p>We don't talk about desks. <em>We talk about how teams work.</em></p></div>
         <div class="phil"><p>Every conversation begins with <em>understanding the business</em> before recommending the space.</p></div>
       </div>
+      <div class="frame film reveal d2">
+        <video id="film" poster="assets/teaser-poster.jpg" muted="" loop="" playsinline="" preload="none" data-src="assets/teaser.mp4" aria-label="The Coworking Company brand film"></video>
+        <div class="cap">
+          <span>Brand film · 0:45</span>
+          <button type="button" id="sound" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5h3l4-3v10L5 9H2z" fill="currentColor"></path></svg><span>Play with sound</span></button>
+        </div>
+      </div>
     </div>
   </section><section id="founders" class="band">
     <div class="wrap">
@@ -1516,6 +1540,7 @@ footer{position:relative;overflow:hidden}
       <a href="/privacy.html">Privacy policy</a>
       <a href="/app/#/sign-in">Member sign in</a>
     </div>
+    <div class="meta"><a href="/corporate/">Corporate</a><a href="/startups/">Startups</a><a href="/new-age/">New Age</a><a href="/community/">The CoCo Community</a><a href="/break-catering/">BRE&#923;K catering</a><a href="/studio/">Office studio</a><a href="/pay/">Pay rent</a><a href="/for-developers.html">List your property</a><a href="#about">About us</a><a href="#faq">FAQ</a></div>
     <div class="meta seo-links"><a href="/coworking-space-nagpur.html">Coworking space in Nagpur</a><a href="/office-space-nagpur.html">Office space for rent in Nagpur</a><a href="/day-pass-nagpur.html">Day pass</a><a href="/meeting-rooms-nagpur.html">Meeting rooms</a><a href="/virtual-office-nagpur.html">Virtual office</a><a href="/for-developers.html">For developers</a><a href="/branches/dharampeth.html">Dharampeth</a><a href="/branches/dev-nagar.html">Dev Nagar</a><a href="/branches/orange-city-mall.html">Orange City Mall 1, London Street</a>
     </div>
     <div class="fine"><span>© 2026 The Coworking Company, Nagpur · A brand of Astralis 755 Private Limited · 5th Floor, JK Heights, Plot No. 6, Orange City Road, Dev Nagar, Nagpur 440015 · GSTIN 27ABCCA4301N1ZR</span><span>Built around your business.</span></div>
@@ -1692,8 +1717,8 @@ footer{position:relative;overflow:hidden}
   });
   // film sound toggle
   var v=document.getElementById("film"),b=document.getElementById("sound");
-  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");try{v.pause()}catch(e){}}
-  b.addEventListener("click",function(){
+  if(v&&window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");try{v.pause()}catch(e){}}
+  if(v&&b)b.addEventListener("click",function(){
     var on=v.muted;
     if(on){v.muted=false;v.loop=false;v.currentTime=0;}else{v.muted=true;v.loop=true;}
     var p=v.play();if(p&&p.catch)p.catch(function(){});
@@ -3306,4 +3331,19 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
 </script><link rel="stylesheet" href="refine.css?v=3">
 <script src="refine.js?v=3" defer></script>
 <link rel="stylesheet" href="features.css?v=2"><script src="features.js?v=6" defer></script>
+<script id="who-js">
+(function(){
+  var b=document.getElementById("whoBtn"), m=document.getElementById("whoMenu");
+  if(!b||!m)return;
+  function shut(){ m.hidden=true; b.setAttribute("aria-expanded","false"); }
+  b.addEventListener("click",function(e){
+    e.stopPropagation();
+    var open=m.hidden;
+    m.hidden=!open; b.setAttribute("aria-expanded",open?"true":"false");
+  });
+  document.addEventListener("click",function(e){ if(!m.hidden && !m.contains(e.target) && e.target!==b) shut(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") shut(); });
+  m.addEventListener("click",function(e){ if(e.target.tagName==="A") shut(); });
+})();
+</script>
 </body></html>
