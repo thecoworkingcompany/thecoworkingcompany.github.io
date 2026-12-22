@@ -767,10 +767,9 @@ footer{position:relative;overflow:hidden}
     <a href="#tour">Book a tour</a>
   </div>
 </div>
-<div class="rooms-tabs" role="tablist" aria-label="Sections"><span class="dd"><button type="button" class="dd-btn" id="whoBtn" aria-expanded="false" aria-controls="whoMenu">Who we serve</button><span class="dd-menu" id="whoMenu" hidden=""><a href="/corporate/"><b>Corporate offices</b></a><a href="/startups/"><b>Startup workspaces</b></a><a href="/new-age/"><b>New Age</b><span>Day pass at &#8377;799, flex from &#8377;6,999</span></a><a href="#fit"><b>Find your fit</b></a></span></span><a role="tab" href="#workspaces" data-room="workspaces">Workspaces</a><a role="tab" href="#locations" data-room="locations">Locations</a><a role="tab" href="/meeting-rooms-nagpur.html">Meeting rooms</a><a role="tab" href="/day-pass-nagpur.html">Day pass</a><a role="tab" href="#break" data-room="break" class="break-link" aria-label="BREAK Café">BREΛK</a><span class="room-frame" aria-hidden="true"></span></div></nav>
+<div class="rooms-tabs" role="tablist" aria-label="Sections"><span class="dd"><button type="button" class="dd-btn" id="whoBtn" aria-expanded="false" aria-controls="whoMenu">Who we serve</button><span class="dd-menu" id="whoMenu" hidden=""><a href="/corporate/"><b>Corporate offices</b></a><a href="/startups/"><b>Startup workspaces</b></a><a href="/new-age/"><b>New Age</b><span>Day pass at &#8377;799, flex from &#8377;6,999</span></a><a href="#fit"><b>Find your fit</b></a></span></span><a role="tab" href="#workspaces" data-room="workspaces">Workspaces</a><a role="tab" href="#locations" data-room="locations">Locations</a><span class="dd"><button type="button" class="dd-btn" id="bookBtn" aria-expanded="false" aria-controls="bookMenu">Rooms &amp; day passes</button><span class="dd-menu" id="bookMenu" hidden=""><a href="/meeting-rooms-nagpur.html"><b>Meeting rooms</b><span>By the hour, members and visitors</span></a><a href="/day-pass-nagpur.html"><b>Day pass</b><span>&#8377;799, includes a BRE&#923;K combo</span></a><a href="#tour"><b>Book a tour</b></a></span></span><a role="tab" href="/studio/">Office Studio</a><a role="tab" href="/community/">CoCo Community</a><a role="tab" href="#break" data-room="break" class="break-link" aria-label="BREAK Café">BREΛK</a><span class="room-frame" aria-hidden="true"></span></div></nav>
     <div class="head-end">
-      <a class="head-link" href="/for-developers.html">List your property</a>
-      <span class="dd"><button type="button" class="dd-btn head-link" id="memBtn" aria-expanded="false" aria-controls="memMenu">Members</button><span class="dd-menu" id="memMenu" hidden=""><a href="/app/#/sign-in">Member login</a><a href="/pay/">Submit payment proof</a><a href="/community/">The CoCo Community</a><a href="#app">Member app</a></span></span>
+      <a class="head-link" href="/app/#/sign-in" data-track="Member login (header)">Member login</a>
       <a class="btn primary tour-cta" href="#tour" data-room="tour">Book a tour</a>
     </div>
   </div>
@@ -3404,7 +3403,7 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
     m.addEventListener("click",function(e){ if(e.target.closest("a")) api.shut(false); });
     return api;
   }
-  var menus=[wire("whoBtn","whoMenu"), wire("memBtn","memMenu")].filter(Boolean);
+  var menus=[wire("whoBtn","whoMenu"), wire("bookBtn","bookMenu")].filter(Boolean);
   function shutAll(back){ menus.forEach(function(x){ x.shut(back); }); }
   document.addEventListener("click",function(e){
     menus.forEach(function(x){ if(!x.el.hidden && !x.el.contains(e.target) && e.target!==x.btn) x.shut(false); });
