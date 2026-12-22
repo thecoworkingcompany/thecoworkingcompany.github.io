@@ -97,9 +97,9 @@
 .dd-btn{appearance:none;background:none;border:0;padding:9px 12px;font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
 .dd-btn::after{content:"";display:inline-block;width:5px;height:5px;margin-left:7px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.65}
 .dd-btn[aria-expanded="true"]{color:var(--tomato)}
-.dd-menu{position:absolute;top:calc(100% + 8px);left:0;z-index:120;min-width:210px;display:flex;flex-direction:column;background:#0D1F2A;border:1px solid rgba(237,235,222,.22);padding:6px 0;box-shadow:0 18px 44px rgba(0,0,0,.42)}
+.dd-menu{position:fixed;z-index:1200;min-width:220px;max-width:calc(100vw - 24px);display:flex;flex-direction:column;background:#0D1F2A;border:1px solid rgba(237,235,222,.22);padding:6px 0;box-shadow:0 18px 44px rgba(0,0,0,.42)}
 .dd-menu[hidden]{display:none}
-.dd-menu a{padding:11px 18px;white-space:nowrap;font-size:15px;letter-spacing:.01em}
+.dd-menu a{display:block;padding:13px 18px;white-space:nowrap;font-size:15px;letter-spacing:.01em;color:var(--ink);text-decoration:none}
 .dd-menu a:hover,.dd-menu a:focus-visible{background:rgba(245,99,74,.16);color:var(--ink)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--tomato);outline-offset:3px}
 
@@ -3337,15 +3337,22 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
 (function(){
   var b=document.getElementById("whoBtn"), m=document.getElementById("whoMenu");
   if(!b||!m)return;
-  function shut(){ m.hidden=true; b.setAttribute("aria-expanded","false"); }
-  b.addEventListener("click",function(e){
-    e.stopPropagation();
-    var open=m.hidden;
-    m.hidden=!open; b.setAttribute("aria-expanded",open?"true":"false");
-  });
-  document.addEventListener("click",function(e){ if(!m.hidden && !m.contains(e.target) && e.target!==b) shut(); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape") shut(); });
-  m.addEventListener("click",function(e){ if(e.target.tagName==="A") shut(); });
+  function place(){
+    var r=b.getBoundingClientRect();
+    m.style.top=Math.round(r.bottom+8)+"px";
+    m.style.left="0px";                       // measure at the left edge, then clamp
+    var w=m.getBoundingClientRect().width;
+    var left=Math.min(Math.max(12, r.left), Math.max(12, window.innerWidth-w-12));
+    m.style.left=Math.round(left)+"px";
+  }
+  function open(){ m.hidden=false; place(); b.setAttribute("aria-expanded","true"); }
+  function shut(back){ if(m.hidden)return; m.hidden=true; b.setAttribute("aria-expanded","false"); if(back)b.focus(); }
+  b.addEventListener("click",function(e){ e.stopPropagation(); if(m.hidden)open(); else shut(false); });
+  document.addEventListener("click",function(e){ if(!m.hidden && !m.contains(e.target) && e.target!==b) shut(false); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") shut(true); });
+  m.addEventListener("click",function(e){ if(e.target.closest("a")) shut(false); });
+  window.addEventListener("resize",function(){ if(!m.hidden) place(); });
+  window.addEventListener("scroll",function(){ if(!m.hidden) place(); },{passive:true});
 })();
 </script>
 </body></html>
