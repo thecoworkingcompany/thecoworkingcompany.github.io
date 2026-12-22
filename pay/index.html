@@ -29,6 +29,15 @@ input:focus,select:focus{outline:2px solid #F5634A;outline-offset:1px}
 @media(max-width:560px){form{grid-template-columns:1fr}label.full,.drop,.btn,.err{grid-column:span 1}h1{font-size:38px}}
 </style><link rel="stylesheet" href="/mobile.css?v=2"></head><body>
 <script>(function(){var n=document.querySelector("nav.modes");if(!n)return;function f(){var h=n.offsetHeight;document.documentElement.style.setProperty("--mb",h+"px");var e=n.nextElementSibling;while(e&&(e.tagName==="SCRIPT"||e.tagName==="STYLE"))e=e.nextElementSibling;[].slice.call(document.querySelectorAll("header,.top,nav")).forEach(function(x){if(x!==n&&getComputedStyle(x).position==="sticky"&&parseFloat(getComputedStyle(x).top)<h)x.style.top=h+"px"})}f();addEventListener("resize",f);addEventListener("load",f)})();</script>
+<header style="border-bottom:1px solid #D5D7CE;background:#F6F4EA">
+  <div style="max-width:640px;margin:0 auto;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <a href="/" aria-label="The Coworking Company home" style="display:inline-flex"><img src="/assets/wordmark.png" alt="The Coworking Company" style="height:34px;width:auto"></a>
+    <span style="display:flex;gap:16px;align-items:center;font-size:14.5px">
+      <a href="/app/#/sign-in" style="color:#123C51">Member login</a>
+      <a href="/community/" style="color:#123C51">CoCo Community</a>
+    </span>
+  </div>
+</header>
 <div class="wrap">
 <a href="/" aria-label="The Coworking Company home"><img src="/assets/wordmark.png" alt="The Coworking Company" style="height:40px;margin-bottom:18px"></a>
 <div class="card">
