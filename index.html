@@ -3388,11 +3388,19 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
     }
     var api={
       el:m, btn:b,
-      open:function(){ m.hidden=false; place(); b.setAttribute("aria-expanded","true"); },
+      open:function(viaKey){ m.hidden=false; place(); b.setAttribute("aria-expanded","true");
+        // the panel sits at the end of the document, so Tab order only makes sense
+        // if focus moves into it; Escape and the last Tab both come back out
+        if(viaKey){ var a=m.querySelector("a"); if(a)a.focus(); } },
       shut:function(back){ if(m.hidden)return; m.hidden=true; b.setAttribute("aria-expanded","false"); if(back)b.focus(); },
       place:place
     };
-    b.addEventListener("click",function(e){ e.stopPropagation(); if(m.hidden){shutAll();api.open();} else api.shut(false); });
+    b.addEventListener("click",function(e){ e.stopPropagation(); if(m.hidden){shutAll();api.open(e.detail===0);} else api.shut(false); });
+    m.addEventListener("keydown",function(e){
+      var links=[].slice.call(m.querySelectorAll("a"));
+      if(e.key==="Tab" && !e.shiftKey && e.target===links[links.length-1]) api.shut(false);
+      if(e.key==="Tab" && e.shiftKey && e.target===links[0]){ e.preventDefault(); api.shut(true); }
+    });
     m.addEventListener("click",function(e){ if(e.target.closest("a")) api.shut(false); });
     return api;
   }
