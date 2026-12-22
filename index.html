@@ -3337,6 +3337,9 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
 (function(){
   var b=document.getElementById("whoBtn"), m=document.getElementById("whoMenu");
   if(!b||!m)return;
+  // The nav strip is masked for its scroll fade, and a mask clips hit testing for
+  // everything inside it. The panel lives on <body> and is placed from the button.
+  document.body.appendChild(m);
   function place(){
     var r=b.getBoundingClientRect();
     m.style.top=Math.round(r.bottom+8)+"px";
