@@ -93,7 +93,25 @@
 .hero-nums b{display:block;font-family:Fraunces,Georgia,serif;font-weight:300;font-size:32px;line-height:1.05;letter-spacing:-.01em}
 .hero-nums span{display:block;margin-top:3px;font-size:13px;color:#8FA6B2;letter-spacing:.01em}
 @media(max-width:860px){.hero-shot{min-height:300px}.hero-nums{gap:26px;margin-top:30px}.hero-nums b{font-size:26px}}
+.skip{position:fixed;top:-60px;left:12px;z-index:2000;background:var(--tomato);color:#0D1F2A;font-weight:600;padding:12px 18px;transition:top .15s}
+.skip:focus{top:12px}
 .dd{position:relative;display:inline-flex}
+.dd-btn{white-space:nowrap}
+.head-end{display:flex;gap:16px;align-items:center}
+.quick{border-top:1px solid rgba(237,235,222,.14);border-bottom:1px solid rgba(237,235,222,.14)}
+.quick .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.quick a{display:block;padding:22px 24px 24px;border-left:1px solid rgba(237,235,222,.14)}
+.quick a:first-child{border-left:0}
+.quick a:hover,.quick a:focus-visible{background:rgba(245,99,74,.1)}
+.quick b{display:block;font-weight:600;font-size:16.5px;letter-spacing:.01em}
+.quick span{display:block;margin-top:4px;font-size:13.5px;color:#8FA6B2}
+@media(max-width:900px){.quick .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.quick a{border-top:1px solid rgba(237,235,222,.14)}.quick a:nth-child(odd){border-left:0}}
+@media(max-width:520px){.quick .wrap{grid-template-columns:minmax(0,1fr)}.quick a{border-left:0;padding:18px 20px}}
+.head-link{font-size:14.5px;white-space:nowrap;color:var(--ink);opacity:.92}
+.head-link:hover{opacity:1;color:var(--tomato)}
+@media(max-width:1180px){.head-end .head-link{display:none}}
+
+
 .dd-btn{appearance:none;background:none;border:0;padding:9px 12px;font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
 .dd-btn::after{content:"";display:inline-block;width:5px;height:5px;margin-left:7px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.65}
 .dd-btn[aria-expanded="true"]{color:var(--tomato)}
@@ -107,7 +125,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .flow .next-room,.flow #index{display:none!important}
 .flow .pane + .pane{border-top:1px solid rgba(255,255,255,.07)}
 @media (max-width:760px){.flow .pane{scroll-margin-top:104px}}
-</style><link rel="stylesheet" href="/mobile.css?v=2"></head><body><script>(function(){var n=document.querySelector("nav.modes");if(!n)return;function f(){var h=n.offsetHeight;document.documentElement.style.setProperty("--mb",h+"px");var e=n.nextElementSibling;while(e&&(e.tagName==="SCRIPT"||e.tagName==="STYLE"))e=e.nextElementSibling;[].slice.call(document.querySelectorAll("header,.top,nav")).forEach(function(x){if(x!==n&&getComputedStyle(x).position==="sticky"&&parseFloat(getComputedStyle(x).top)<h)x.style.top=h+"px"})}f();addEventListener("resize",f);addEventListener("load",f)})();</script>
+</style><link rel="stylesheet" href="/mobile.css?v=2"></head><body>
+<a class="skip" href="#main">Skip to main content</a><script>(function(){var n=document.querySelector("nav.modes");if(!n)return;function f(){var h=n.offsetHeight;document.documentElement.style.setProperty("--mb",h+"px");var e=n.nextElementSibling;while(e&&(e.tagName==="SCRIPT"||e.tagName==="STYLE"))e=e.nextElementSibling;[].slice.call(document.querySelectorAll("header,.top,nav")).forEach(function(x){if(x!==n&&getComputedStyle(x).position==="sticky"&&parseFloat(getComputedStyle(x).top)<h)x.style.top=h+"px"})}f();addEventListener("resize",f);addEventListener("load",f)})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://kedmkbgizyepxwftahmk.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -718,36 +737,43 @@ footer{position:relative;overflow:hidden}
 <div class="site-menu" id="siteMenu" hidden="">
   <div class="site-menu-in">
     <button type="button" class="mi-x" id="menuClose" aria-label="Close menu">Close &#215;</button>
-    <p class="mi-h">Sections</p>
-    <a href="#workspaces">Workspaces</a>
-    <a href="#locations">Locations</a>
+    <p class="mi-h">Who we serve</p>
+    <a href="/corporate/">Corporate offices</a>
+    <a href="/startups/">Startup workspaces</a>
+    <a href="/new-age/">New Age</a>
     <a href="#fit">Find your fit</a>
+    <p class="mi-h">Workspaces</p>
+    <a href="#workspaces">Desks, cabins and floors</a>
+    <a href="#locations">Locations</a>
+    <a href="/meeting-rooms-nagpur.html">Meeting rooms</a>
+    <a href="/day-pass-nagpur.html">Day pass &#183; &#8377;799</a>
+    <a href="/studio/">Design your office &#183; Office Studio</a>
+    <p class="mi-h">Services</p>
+    <a href="#break" aria-label="BREAK Caf&#233;">BRE&#923;K caf&#233;</a>
+    <a href="/break-catering/">BRE&#923;K catering</a>
+    <p class="mi-h">For property owners</p>
+    <a href="/for-developers.html">List your property</a>
+    <p class="mi-h">For members</p>
+    <a href="/app/#/sign-in">Member login</a>
+    <a href="/pay/">Submit payment proof</a>
+    <a href="/community/">The CoCo Community</a>
     <a href="#app">Member app</a>
-    <a href="#break">BRE&#923;K</a>
+    <p class="mi-h">About</p>
     <a href="#about">About us</a>
     <a href="#faq">FAQ</a>
-    <p class="mi-h">Book</p>
     <a href="#tour">Book a tour</a>
-    <a href="#daypass">Day pass &#183; &#8377;799</a>
-    <a href="/meeting-rooms-nagpur.html">Meeting rooms</a>
-    <p class="mi-h">More</p>
-    <a href="/community/">The CoCo Community</a>
-    <a href="/break-catering/">BREAK catering</a>
-    <a href="/studio/">Office Studio</a>
-    <a href="/pay/">Pay rent</a>
-    <a href="/for-developers.html">List your property</a>
-    <a href="/app/#/sign-in">Member login</a>
   </div>
 </div>
-<div class="rooms-tabs" role="tablist" aria-label="Sections"><span class="dd"><button type="button" class="dd-btn" id="whoBtn" aria-expanded="false" aria-controls="whoMenu">Who we serve</button><span class="dd-menu" id="whoMenu" hidden=""><a href="/corporate/">Corporate</a><a href="/startups/">Startups</a><a href="/new-age/">New Age</a><a href="#fit">Find your fit</a></span></span><a role="tab" href="#workspaces" data-room="workspaces">Workspaces</a><a role="tab" href="#locations" data-room="locations">Locations</a><a role="tab" href="/meeting-rooms-nagpur.html">Meeting rooms</a><a role="tab" href="/day-pass-nagpur.html">Day pass</a><a role="tab" href="#tour" data-room="tour">Book a tour</a><a role="tab" href="#break" data-room="break" class="break-link">BREΛK</a><span class="room-frame" aria-hidden="true"></span></div></nav>
-    <div style="display:flex;gap:10px;align-items:center">
-      <a class="btn" href="/app/#/sign-in" data-track="Member login (header)">Member login</a>
+<div class="rooms-tabs" role="tablist" aria-label="Sections"><span class="dd"><button type="button" class="dd-btn" id="whoBtn" aria-expanded="false" aria-controls="whoMenu">Who we serve</button><span class="dd-menu" id="whoMenu" hidden=""><a href="/corporate/">Corporate</a><a href="/startups/">Startups</a><a href="/new-age/">New Age</a><a href="#fit">Find your fit</a></span></span><a role="tab" href="#workspaces" data-room="workspaces">Workspaces</a><a role="tab" href="#locations" data-room="locations">Locations</a><a role="tab" href="/meeting-rooms-nagpur.html">Meeting rooms</a><a role="tab" href="/day-pass-nagpur.html">Day pass</a><a role="tab" href="#break" data-room="break" class="break-link" aria-label="BREAK Café">BREΛK</a><span class="room-frame" aria-hidden="true"></span></div></nav>
+    <div class="head-end">
+      <a class="head-link" href="/for-developers.html">List your property</a>
+      <span class="dd"><button type="button" class="dd-btn head-link" id="memBtn" aria-expanded="false" aria-controls="memMenu">Members</button><span class="dd-menu" id="memMenu" hidden=""><a href="/app/#/sign-in">Member login</a><a href="/pay/">Submit payment proof</a><a href="/community/">The CoCo Community</a><a href="#app">Member app</a></span></span>
       <a class="btn primary tour-cta" href="#tour" data-room="tour">Book a tour</a>
     </div>
   </div>
 </header>
 
-<main id="top">
+<main id="main" tabindex="-1" id="top">
   
 
   
@@ -809,7 +835,16 @@ footer{position:relative;overflow:hidden}
         <img src="assets/hd-reception.jpg" alt="The reception at The Coworking Company, Orange City Mall 1, London Street" width="1320" height="880" fetchpriority="high" decoding="async">
       </figure>
     </div>
-  </section><div class="stats">
+  </section>
+<nav class="quick" aria-label="More from The Coworking Company">
+  <div class="wrap">
+    <a href="/studio/"><b>Design your office</b><span>Office Studio</span></a>
+    <a href="/community/"><b>The CoCo Community</b><span>Members, events and stories</span></a>
+    <a href="/break-catering/"><b>BRE&#923;K catering</b><span>Food for meetings and floors</span></a>
+    <a href="/for-developers.html"><b>List your property</b><span>For owners and developers</span></a>
+  </div>
+</nav>
+<div class="stats">
     <div class="wrap">
       <div class="stat"><div class="n">5</div><div class="t">Branches in Nagpur</div></div>
       <div class="stat"><div class="n">42,000</div><div class="t">Sq. ft. delivered &amp; managed<br>110,000 more in the next six months</div></div>
@@ -830,7 +865,7 @@ footer{position:relative;overflow:hidden}
           <ul class="ticks" style="margin-top:14px"><li>Dedicated desks and private cabins</li><li>Meeting room for 6</li><li>Members 10:00 AM &#8211; 8:00 PM &#183; tours 10&#8211;7, Mon&#8211;Sat</li><li>Parking and power backup</li></ul>
           <div class="row" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn primary" href="#tour" data-br="Dharampeth">Book a tour here</a>
-            <a class="btn" href="/branches/dharampeth.html">Photos &amp; map</a>
+            <a class="btn" aria-label="Photos and map for Dharampeth" href="/branches/dharampeth.html">Photos &amp; map</a>
           </div>
         </article>
         <article class="loc frame">
@@ -841,7 +876,7 @@ footer{position:relative;overflow:hidden}
           <ul class="ticks" style="margin-top:14px"><li>Dedicated desks and private cabins</li><li>Meeting room for 6</li><li>Members 10:00 AM &#8211; 8:00 PM &#183; tours 10&#8211;7, Mon&#8211;Sat</li><li>Parking and power backup</li></ul>
           <div class="row" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn primary" href="#tour" data-br="Dev Nagar">Book a tour here</a>
-            <a class="btn" href="/branches/dev-nagar.html">Photos &amp; map</a>
+            <a class="btn" aria-label="Photos and map for Dev Nagar" href="/branches/dev-nagar.html">Photos &amp; map</a>
           </div>
         </article>
         <article class="loc frame">
@@ -852,7 +887,7 @@ footer{position:relative;overflow:hidden}
           <ul class="ticks" style="margin-top:14px"><li>Desks, cabins and managed floors</li><li>Boardroom for 12, conference room for 8</li><li>BRE&#923;K caf&#233; on the 4th floor</li><li>Members 10:00 AM &#8211; 8:00 PM &#183; day passes 10&#8211;7, Mon&#8211;Sat</li></ul>
           <div class="row" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn primary" href="#tour" data-br="Orange City Mall 1, London Street">Book a tour here</a>
-            <a class="btn" href="/branches/orange-city-mall.html">Photos &amp; map</a>
+            <a class="btn" aria-label="Photos and map for Orange City Mall 1, London Street" href="/branches/orange-city-mall.html">Photos &amp; map</a>
           </div>
         </article>
       </div>
@@ -3335,27 +3370,38 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
 <link rel="stylesheet" href="features.css?v=2"><script src="features.js?v=6" defer></script>
 <script id="who-js">
 (function(){
-  var b=document.getElementById("whoBtn"), m=document.getElementById("whoMenu");
-  if(!b||!m)return;
   // The nav strip is masked for its scroll fade, and a mask clips hit testing for
-  // everything inside it. The panel lives on <body> and is placed from the button.
-  document.body.appendChild(m);
-  function place(){
-    var r=b.getBoundingClientRect();
-    m.style.top=Math.round(r.bottom+8)+"px";
-    m.style.left="0px";                       // measure at the left edge, then clamp
-    var w=m.getBoundingClientRect().width;
-    var left=Math.min(Math.max(12, r.left), Math.max(12, window.innerWidth-w-12));
-    m.style.left=Math.round(left)+"px";
+  // everything inside it, so each panel is moved to <body> and placed from its button.
+  function wire(btnId, menuId){
+    var b=document.getElementById(btnId), m=document.getElementById(menuId);
+    if(!b||!m)return null;
+    document.body.appendChild(m);
+    function place(){
+      var r=b.getBoundingClientRect();
+      m.style.top=Math.round(r.bottom+8)+"px";
+      m.style.left="0px";
+      var w=m.getBoundingClientRect().width;
+      m.style.left=Math.round(Math.min(Math.max(12,r.left), Math.max(12, window.innerWidth-w-12)))+"px";
+    }
+    var api={
+      el:m, btn:b,
+      open:function(){ m.hidden=false; place(); b.setAttribute("aria-expanded","true"); },
+      shut:function(back){ if(m.hidden)return; m.hidden=true; b.setAttribute("aria-expanded","false"); if(back)b.focus(); },
+      place:place
+    };
+    b.addEventListener("click",function(e){ e.stopPropagation(); if(m.hidden){shutAll();api.open();} else api.shut(false); });
+    m.addEventListener("click",function(e){ if(e.target.closest("a")) api.shut(false); });
+    return api;
   }
-  function open(){ m.hidden=false; place(); b.setAttribute("aria-expanded","true"); }
-  function shut(back){ if(m.hidden)return; m.hidden=true; b.setAttribute("aria-expanded","false"); if(back)b.focus(); }
-  b.addEventListener("click",function(e){ e.stopPropagation(); if(m.hidden)open(); else shut(false); });
-  document.addEventListener("click",function(e){ if(!m.hidden && !m.contains(e.target) && e.target!==b) shut(false); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape") shut(true); });
-  m.addEventListener("click",function(e){ if(e.target.closest("a")) shut(false); });
-  window.addEventListener("resize",function(){ if(!m.hidden) place(); });
-  window.addEventListener("scroll",function(){ if(!m.hidden) place(); },{passive:true});
+  var menus=[wire("whoBtn","whoMenu"), wire("memBtn","memMenu")].filter(Boolean);
+  function shutAll(back){ menus.forEach(function(x){ x.shut(back); }); }
+  document.addEventListener("click",function(e){
+    menus.forEach(function(x){ if(!x.el.hidden && !x.el.contains(e.target) && e.target!==x.btn) x.shut(false); });
+  });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ menus.forEach(function(x){ if(!x.el.hidden) x.shut(true); }); } });
+  function replace(){ menus.forEach(function(x){ if(!x.el.hidden) x.place(); }); }
+  window.addEventListener("resize",replace);
+  window.addEventListener("scroll",replace,{passive:true});
 })();
 </script>
 </body></html>
