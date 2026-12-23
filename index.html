@@ -2503,6 +2503,17 @@ footer{position:relative;overflow:hidden}
 .menu-body .menu-cols{columns:2 240px}
 .mi .add{flex:none;width:26px;height:26px;border:1.5px solid #C4582B;background:transparent;color:#C4582B;font:600 16px/1 var(--sans);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transform:translateY(3px)}
 .mi .add:hover{background:#C4582B;color:#fff}
+.mi .fav{flex:none;width:22px;height:26px;border:0;background:none;color:#B9A9A0;font:400 15px/1 var(--sans);cursor:pointer;padding:0;transform:translateY(2px)}
+.mi .fav.on{color:#C4582B}
+.mi .fav:focus-visible{outline:2px solid #C4582B}
+.mcat.usual h4{color:#C4582B}
+.order .again{display:grid;gap:3px;width:100%;text-align:left;border:1.5px solid #C4582B;background:#FFF7F2;padding:10px 12px;margin:0 0 14px;cursor:pointer;font:400 12.5px/1.4 var(--mono);color:#3C3C3C}
+.order .again b{font:600 13.5px var(--sans);color:#C4582B}
+.order .stamps{display:grid;gap:6px;font-size:12px;color:#3C3C3C;margin:-8px 0 14px;padding:8px 10px;background:#F4EEE9}
+.order .stamps .dots{display:flex;gap:5px}
+.order .stamps i{width:11px;height:11px;border-radius:50%;border:1.5px solid #C4582B}
+.order .stamps i.on{background:#C4582B}
+.order .pp a{color:#C4582B}
 .mi .add[disabled]{opacity:.35;cursor:not-allowed}
 .mi .qty{flex:none;display:inline-flex;align-items:center;gap:6px;transform:translateY(3px)}
 .mi .qty button{width:26px;height:26px;border:0;background:#C4582B;color:#fff;font:600 15px/1 var(--sans);cursor:pointer}
@@ -2644,8 +2655,14 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
   var ls={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   var panel=document.getElementById("bk-order"), bar=document.getElementById("bk-cartbar");
   var items={}, cart={}, store={open:true}, sb=null, member=null;
-  var S={mode:"pickup",pay:"online",desk:"",name:"",phone:"",email:"",step:"cart",authEmail:"",busy:false,msg:"",msgInfo:false,track:null};
+  var S={mode:"pickup",pay:"counter",desk:"",name:"",phone:"",email:"",step:"cart",authEmail:"",busy:false,msg:"",msgInfo:false,track:null};
   var rs=function(p){return "₹"+(p/100).toLocaleString("en-IN",{maximumFractionDigits:2})};
+  // BREAK ordering 2.0: favourites, order again, stamps, ready alert.
+  // PETPOOJA_URL: leave "" until the owner confirms which ordering page to link.
+  var PETPOOJA_URL="";
+  var favs=ls.get("tcc_break_favs")||[], loyal=null;
+  function isFav(id){return favs.indexOf(id)>-1}
+  function toggleFav(id){favs=isFav(id)?favs.filter(function(x){return x!==id}):[id].concat(favs).slice(0,12);ls.set("tcc_break_favs",favs)}
 
   function api(path,opts){
     opts=opts||{};var h={"apikey":KEY,"Content-Type":"application/json"};
@@ -2663,18 +2680,28 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
       var s=r[1][0]; store={open:!s||s.is_open||(s.turn_on_time&&new Date(s.turn_on_time)<=new Date()),back:s&&s.turn_on_time};
       var cats=[],by={};
       rows.forEach(function(m){items[m.id]=m;if(!by[m.category]){by[m.category]=[];cats.push(m.category)}by[m.category].push(m)});
-      document.getElementById("menu-cols").innerHTML=cats.map(function(c){
-        return '<div class="mcat"><h4>'+esc(c)+'</h4>'+by[c].map(function(m){
-          return '<div class="mi" data-id="'+m.id+'"><span class="nm">'+esc(m.name)+(m.is_new?'<span class="new">NEW</span>':'')+'</span><span class="lead"></span><span class="pr">'+(m.price_paise/100)+'</span><span class="ctl"></span></div>'}).join("")+'</div>'}).join("");
+      drawMenu(cats,by);
       Object.keys(cart).forEach(function(id){if(!items[id])delete cart[id]});
       var lv=document.getElementById("menuLive");if(lv)lv.hidden=false;
       drawControls();
     });
   }
 
+  var lastCats=null,lastBy=null;
+  function row(m){
+    var nm=esc(m.name),on=isFav(m.id);
+    return '<div class="mi'+(m.available===false?' off':'')+'" data-id="'+m.id+'"><button type="button" class="fav'+(on?' on':'')+'" data-fav="'+m.id+'" aria-pressed="'+on+'" aria-label="'+(on?'Remove '+nm+' from your usuals':'Save '+nm+' to your usuals')+'">'+(on?'★':'☆')+'</button><span class="nm">'+nm+(m.is_new?'<span class="new">NEW</span>':'')+'</span><span class="lead"></span><span class="pr">'+(m.price_paise/100)+'</span><span class="ctl"></span></div>'}
+  function drawMenu(cats,by){
+    if(cats){lastCats=cats;lastBy=by}cats=lastCats;by=lastBy;if(!cats)return;
+    var mine=favs.filter(function(id){return items[id]}).map(function(id){return items[id]});
+    var h=mine.length?'<div class="mcat usual"><h4>★ Your usuals</h4>'+mine.map(row).join("")+'</div>':'';
+    document.getElementById("menu-cols").innerHTML=h+cats.map(function(c){return '<div class="mcat"><h4>'+esc(c)+'</h4>'+by[c].map(row).join("")+'</div>'}).join("");
+  }
+
   function drawControls(){
     [].forEach.call(document.querySelectorAll("#menu-cols .mi[data-id]"),function(row){
       var id=row.dataset.id,q=cart[id]||0,ctl=row.querySelector(".ctl"),nm=esc(items[id].name);
+      if(items[id].available===false){ctl.innerHTML="";return}
       ctl.innerHTML=q?'<span class="qty"><button type="button" data-a="-" aria-label="One less '+nm+'">−</button><b>'+q+'</b><button type="button" data-a="+" aria-label="One more '+nm+'">+</button></span>'
         :'<button type="button" class="add" data-a="+" aria-label="Add '+nm+'"'+(store.open?'':' disabled')+'>+</button>';
     });
@@ -2687,6 +2714,8 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
   }
 
   document.getElementById("menu-cols").addEventListener("click",function(e){
+    var f=e.target.closest("button[data-fav]");
+    if(f){toggleFav(f.dataset.fav);drawMenu();drawControls();var again=document.querySelector('#menu-cols button[data-fav="'+f.dataset.fav+'"]');if(again)again.focus();return}
     var b=e.target.closest("button[data-a]");if(!b)return;var id=b.closest(".mi").dataset.id;
     cart[id]=Math.max(0,Math.min(20,(cart[id]||0)+(b.dataset.a==="+"?1:-1)));if(!cart[id])delete cart[id];
     S.msg="";drawControls();
@@ -2710,7 +2739,7 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
     if(S.step==="track"){drawTrack();return}
     var L=lines(),h='<h4>YOUR ORDER</h4><p class="sub">Freshly made at BREAK, Orange City Mall 1, London Street, 4th floor</p>';
     if(!store.open)h+='<div class="closed">BREAK isn\'t taking online orders right now'+(store.back?'. Back at '+new Date(store.back).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}):'')+'. You can still walk up to the counter.</div>';
-    if(!L.count){panel.innerHTML=h+'<p class="empty">Tap + next to anything on the menu to start an order.</p>'+memberLine();bindPanel();return}
+    if(!L.count){panel.innerHTML=h+'<p class="empty">Tap + next to anything on the menu to start an order. Tap ☆ to keep your favourites at the top.</p>'+againBtn()+memberLine()+ppLine();bindPanel();return}
     h+='<div class="lines">'+L.html+'</div><div class="total"><span>Total</span><span>'+rs(L.total)+'</span></div>';
     h+=memberLine();
 
@@ -2726,15 +2755,25 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
       h+='<fieldset><legend>Payment</legend>'+opt("pay","counter","Pay at the counter","Cash, UPI or card when you collect")
         +opt("pay","tab","Add to my company tab",hasTab?"Billed on your company\'s monthly invoice":(member?"Your account isn\'t linked to a company":"Members: sign in to use your tab"),member&&!hasTab)+'</fieldset>';
       if(!member)h+='<label class="f"><span>Your name</span><input type="text" id="bk-name" autocomplete="name" value="'+esc(S.name)+'"></label><label class="f"><span>Mobile</span><input type="tel" id="bk-phone" autocomplete="tel" inputmode="tel" value="'+esc(S.phone)+'" placeholder="10-digit mobile"></label><label class="f"><span>Email (optional, for your receipt)</span><input type="email" id="bk-email" autocomplete="email" value="'+esc(S.email)+'"></label>';
-      var label=S.pay==="online"?"Pay "+rs(L.total):"Place order · "+rs(L.total);
+      var label="Place order · "+rs(L.total);
       h+='<button type="button" class="go" id="bk-place"'+(S.busy||!store.open?' disabled':'')+'>'+(S.busy?"Placing order…":label)+'</button>';
     }
     if(S.msg)h+='<p class="msg'+(S.msgInfo?' info':'')+'" role="alert">'+esc(S.msg)+'</p>';
     panel.innerHTML=h;bindPanel();
   }
 
+  function lastOrder(){var o=ls.get("tcc_break_last");if(!o||!o.items)return null;
+    var ok=o.items.filter(function(i){return items[i.id]&&items[i.id].available!==false});return ok.length?{items:ok,all:o.items.length}:null}
+  function againBtn(){var o=lastOrder();if(!o)return "";
+    var t=0,txt=o.items.map(function(i){t+=i.qty*items[i.id].price_paise;return i.qty+' × '+esc(items[i.id].name)}).join(", ");
+    return '<button type="button" class="again" id="bk-again"><b>Order again</b><span>'+txt+' · '+rs(t)+'</span></button>'}
+  function ppLine(){return PETPOOJA_URL?'<p class="sub pp">Ordering from outside the building? <a href="'+esc(PETPOOJA_URL)+'" target="_blank" rel="noopener">Order on BREAK\'s delivery page</a></p>':""}
+  function stampLine(){if(!loyal||!loyal.per_reward)return "";
+    var n=loyal.rewards_ready?loyal.per_reward:loyal.stamps%loyal.per_reward,dots="";
+    for(var i=0;i<loyal.per_reward;i++)dots+='<i class="'+(i<n?"on":"")+'"></i>';
+    return '<div class="stamps" aria-label="'+(loyal.rewards_ready?"Reward ready: "+esc(loyal.reward):n+" of "+loyal.per_reward+" BREAK stamps")+'"><span class="dots" aria-hidden="true">'+dots+'</span><span>'+(loyal.rewards_ready?"Reward ready: "+esc(loyal.reward)+". Show your pass at the counter.":(loyal.per_reward-n)+" more orders to "+esc(loyal.reward))+'</span></div>'}
   function memberLine(){
-    if(member)return '<div class="member"><span>Signed in as '+esc(member.name||member.email)+'</span><button type="button" class="linkbtn" id="bk-signout">Sign out</button></div>';
+    if(member)return '<div class="member"><span>Signed in as '+esc(member.name||member.email)+'</span><button type="button" class="linkbtn" id="bk-signout">Sign out</button></div>'+stampLine();
     if(S.step==="signin"||S.step==="code")return "";
     return '<div class="member"><span>TCC member? Use your company tab or desk delivery.</span><button type="button" class="linkbtn" id="bk-signin">Sign in</button></div>';
   }
@@ -2746,11 +2785,13 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
       if(k==="pay"&&r.value==="tab"&&!member){S.step="signin";S.pay="tab";drawPanel();return}
       S[k]=r.value;S.msg="";drawPanel()})});
     if(q("bk-signin"))q("bk-signin").onclick=function(){keep();S.step="signin";S.msg="";drawPanel()};
-    if(q("bk-signout"))q("bk-signout").onclick=function(){(sb?sb.auth.signOut():Promise.resolve()).then(function(){member=null;S.mode="pickup";if(S.pay==="tab")S.pay="online";drawPanel();window.dispatchEvent(new CustomEvent("tcc-auth",{detail:{src:"order"}}))})};
-    if(q("bk-cancelauth"))q("bk-cancelauth").onclick=function(){S.step="cart";if(!member&&S.pay==="tab")S.pay="online";S.msg="";drawPanel()};
+    if(q("bk-signout"))q("bk-signout").onclick=function(){(sb?sb.auth.signOut():Promise.resolve()).then(function(){member=null;S.mode="pickup";if(S.pay==="tab")S.pay="counter";drawPanel();window.dispatchEvent(new CustomEvent("tcc-auth",{detail:{src:"order"}}))})};
+    if(q("bk-cancelauth"))q("bk-cancelauth").onclick=function(){S.step="cart";if(!member&&S.pay==="tab")S.pay="counter";S.msg="";drawPanel()};
     if(q("bk-sendcode"))q("bk-sendcode").onclick=sendCode;
     if(q("bk-verify"))q("bk-verify").onclick=verifyCode;
     if(q("bk-place"))q("bk-place").onclick=place;
+    if(q("bk-again"))q("bk-again").onclick=function(){var o=lastOrder();if(!o)return;cart={};o.items.forEach(function(i){cart[i.id]=Math.min(20,i.qty)});
+      S.msg=o.items.length<o.all?"Added what's available today. Check it over and place the order.":"Added to your order. Check it over and place it.";S.msgInfo=true;drawControls()};
   }
   function keep(){var v=function(id){var e=document.getElementById(id);return e?e.value:null};
     if(v("bk-name")!==null)S.name=v("bk-name");if(v("bk-phone")!==null)S.phone=v("bk-phone");if(v("bk-email")!==null)S.email=v("bk-email");if(v("bk-desk")!==null)S.desk=v("bk-desk")}
@@ -2763,14 +2804,15 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
       var make=function(){ok(window.supabase.createClient(SB,KEY,{auth:{persistSession:true,storageKey:AUTH_KEY}}))};
       if(window.supabase&&window.supabase.createClient)return make();
       var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
-      s.onload=make;s.onerror=function(){window.__tccSbP=null;no(new Error("Sign in isn't available right now. Pay online or at the counter."))};document.head.appendChild(s)});
+      s.onload=make;s.onerror=function(){window.__tccSbP=null;no(new Error("Sign in isn't available right now. You can still order and pay at the counter."))};document.head.appendChild(s)});
     return window.__tccSbP.then(function(c){sb=c;return c});
   }
   function useSession(session){
-    if(!session){member=null;return Promise.resolve()}
+    if(!session){member=null;loyal=null;return Promise.resolve()}
     member={token:session.access_token,email:session.user.email};
     return api("/rest/v1/profiles?select=full_name,desk_label,company_id&id=eq."+session.user.id).then(function(r){
       var p=r[0]||{};member.name=p.full_name;member.company_id=p.company_id;if(p.desk_label&&!S.desk)S.desk=p.desk_label;if(p.company_id)S.pay="tab";
+      return api("/rest/v1/rpc/loyalty_status",{method:"POST",body:{}}).then(function(l){loyal=(l&&l[0])||null}).catch(function(){loyal=null});
     }).catch(function(){});
   }
   function sendCode(){
@@ -2809,6 +2851,7 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
       return_url:location.origin+location.pathname}})})
     .then(function(r){
       var mine=ls.get("tcc_break_orders")||[];mine.unshift(r.token);ls.set("tcc_break_orders",mine.slice(0,5));
+      ls.set("tcc_break_last",{items:list,at:Date.now()});
       cart={};ls.set("tcc_break_cart",{});S.busy=false;
       if(r.pay_url){location.href=r.pay_url;return}
       startTrack(r.token);drawControls();
@@ -2822,7 +2865,8 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
     if(!S.track)return;
     api("/rest/v1/rpc/break_order_status",{method:"POST",body:{p_token:S.track.token}}).then(function(r){
       var d=r[0];if(!d){stopTrack();return}
-      S.track.data=d;drawPanel();
+      var was=S.track.data&&S.track.data.status;S.track.data=d;drawPanel();
+      if(d.status==="ready"&&was&&was!=="ready"){document.title="Ready · BREΛK order";try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
       var age=Date.now()-new Date(d.created_at).getTime();
       if(["delivered","cancelled"].indexOf(d.status)>-1||age>3*3600e3)clearInterval(poll);
     }).catch(function(){});
@@ -2838,7 +2882,7 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
     var h='<h4>YOUR ORDER</h4><div class="track"><div class="st">'+esc(title)+'</div>';
     if(d.status!=="cancelled")h+='<ol>'+steps.map(function(s,i){return '<li class="'+(i<idx?"done":i===idx?"now":"")+'">'+s[1]+'</li>'}).join("")+'</ol>';
     h+='<div class="lines">'+(d.items||[]).map(function(i){return '<div class="line"><span>'+i.qty+' × '+esc(i.name)+'</span></div>'}).join("")+'</div>';
-    h+='<div class="total"><span>'+({tab:"On company tab",online:d.paid?"Paid online":"To pay online",counter:"Pay at counter"}[d.payment_method])+'</span><span>'+rs(d.total_paise)+'</span></div>';
+    h+='<div class="total"><span>'+({tab:"On company tab",online:d.paid?"Paid":"Pay at counter",counter:"Pay at counter"}[d.payment_method])+'</span><span>'+rs(d.total_paise)+'</span></div>';
     if(waitingPay&&S.payNote==="failed")h+='<p class="sub" style="color:#C4582B;margin:0">That payment didn\'t go through. Nothing was charged. Try again, or pay at the counter when you collect.</p>';
     if(waitingPay&&S.payNote==="pending")h+='<p class="sub" style="margin:0">Your bank is still confirming the payment. This updates on its own in a minute or two.</p>';
     if(waitingPay&&d.pay_url)h+='<a class="go" style="display:block;text-align:center;text-decoration:none" href="'+esc(d.pay_url)+'">'+(S.payNote==="failed"?"Try payment again":"Complete payment")+'</a>';
@@ -2850,7 +2894,7 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
 
   // Keep in step with sign in / out from BREAK Pool
   window.addEventListener("tcc-auth",function(e){if(e.detail&&e.detail.src==="order")return;
-    loadSb().then(function(c){return c.auth.getSession()}).then(function(r){return useSession(r.data.session)}).then(function(){if(!member){S.mode="pickup";if(S.pay==="tab")S.pay="online"}drawPanel()}).catch(function(){})});
+    loadSb().then(function(c){return c.auth.getSession()}).then(function(r){return useSession(r.data.session)}).then(function(){if(!member){S.mode="pickup";if(S.pay==="tab")S.pay="counter"}drawPanel()}).catch(function(){})});
 
   // Start up
   cart=ls.get("tcc_break_cart")||{};
