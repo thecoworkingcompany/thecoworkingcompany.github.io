@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TCC wallet · The Coworking Company</title>
-<meta name="description" content="Your TCC wallet: add money by bank transfer or at reception, then pay for BREAK orders, day passes and extra meeting-room hours.">
+<meta name="description" content="Your TCC wallet: add money by UPI, then pay for BREAK orders, day passes and extra meeting-room hours.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://thecoworkingcompany.in/wallet/">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
@@ -90,14 +90,17 @@ input:focus,select:focus,.chip:focus-visible,.btn:focus-visible{outline:2px soli
         <button class="chip" type="button" data-v="5000">₹5,000</button>
       </div>
       <label>OR ANOTHER AMOUNT (₹)<input type="number" id="amt" inputmode="numeric" min="100" step="1" placeholder="e.g. 1500"></label>
-      <div role="radiogroup" aria-label="How you'll pay">
-        <label class="opt"><input type="radio" name="m" value="bank" checked><span>Bank transfer or UPI<small>Pay Astralis 755 Private Limited using the bank or UPI details on your TCC invoice (the front desk can share them too), then enter the UTR below.</small></span></label>
-        <label class="opt"><input type="radio" name="m" value="reception"><span>Pay at reception<small>Cash, UPI or card at the front desk. Show the reference we give you.</small></span></label>
-      </div>
-      <label id="utrRow">UTR OR BANK REFERENCE<input type="text" id="utr" autocomplete="off" placeholder="12-digit UTR from your bank app" maxlength="30"></label>
-      <button class="btn" id="add" type="button">Send for confirmation</button>
+      <button class="btn" id="add" type="button">Pay by UPI</button>
       <p class="msg" id="tmsg" role="alert"></p>
-      <p class="sub" style="font-size:13px;margin-top:10px">The front desk checks every top-up against the bank statement or the money received, then adds it to your wallet. You'll get a notification in the app when it's added.</p>
+      <div id="upi" hidden>
+        <p class="sub" style="margin-top:16px">Pay <b id="upiAmt"></b> to <b id="upiName"></b> with any UPI app. The reference <b id="upiRef"></b> is already in the payment note.</p>
+        <a class="btn" id="upiLink" href="#">Open my UPI app</a>
+        <div id="upiQr" style="display:flex;justify-content:center;margin-top:14px" aria-label="UPI QR code"></div>
+        <p class="sub" style="text-align:center;font-size:13px;margin-top:6px">On a computer, scan this with your phone. UPI ID: <b id="upiId"></b></p>
+        <label>UTR FROM YOUR UPI APP<input type="text" id="utr" autocomplete="off" inputmode="numeric" placeholder="12-digit UTR, shown after you pay" maxlength="30"></label>
+        <button class="btn ghost" id="sent" type="button">I've paid, send the UTR</button>
+      </div>
+      <p class="sub" style="font-size:13px;margin-top:10px">The front desk matches the UTR with the bank statement, then adds the money to your wallet. You'll get a notification in the app when it's in.</p>
     </section>
 
     <section class="card" id="pending" hidden>
@@ -140,12 +143,16 @@ input:focus,select:focus,.chip:focus-visible,.btn:focus-visible{outline:2px soli
   function load(){
     return sb.rpc("my_wallet").then(function(r){
       if(r.error){if(/my_wallet|does not exist|schema cache/i.test(r.error.message)){show("closed");return}throw r.error}
-      var w=r.data||{};var cfg=w.config||{};
+      var w=r.data||{};var cfg=w.config||{};window.__wcfg=cfg;
+      $("add").disabled=!cfg.upi_id;if(!cfg.upi_id)msg("tmsg","UPI top-ups open soon. Until then, ask the front desk.");
       if(cfg.enabled===false){show("closed");return}
       show("app");$("bal").textContent=rs(w.balance_paise||0);
       var open=(w.topups||[]).filter(function(t){return t.status==="pending"||t.status==="reported"});
       $("pending").hidden=!open.length;
-      $("plist").innerHTML=open.map(function(t){return '<li><span>'+rs(t.amount_paise)+'<small>'+(t.method==="bank"?"Bank transfer · UTR "+esc(t.utr):"Pay at reception · show "+esc(t.ref))+' · '+when(t.at)+'</small></span><span class="pill">'+(t.method==="bank"?"Checking":"Waiting")+'</span></li>'}).join("");
+      $("plist").innerHTML=open.map(function(t){
+        var waitingUtr=t.method==="upi"&&t.status==="pending";
+        return '<li><span>'+rs(t.amount_paise)+'<small>'+(t.utr?"UTR "+esc(t.utr):"Reference "+esc(t.ref))+' · '+when(t.at)+'</small></span>'
+          +(waitingUtr?'<button class="chip" type="button" data-t="'+esc(JSON.stringify({id:t.id,ref:t.ref,amount_paise:t.amount_paise}))+'">Pay or add UTR</button>':'<span class="pill">Checking</span>')+'</li>'}).join("");
       var hist=(w.ledger||[]).map(function(l){return '<li><span>'+esc(l.label)+'<small>'+when(l.at)+'</small></span><span class="'+(l.amount_paise>0?"in":"")+'">'+(l.amount_paise>0?"+":"−")+rs(Math.abs(l.amount_paise))+'</span></li>'});
       (w.topups||[]).filter(function(t){return t.status==="rejected"}).forEach(function(t){hist.unshift('<li><span>Top-up not confirmed · '+rs(t.amount_paise)+'<small>'+esc(t.note||"Speak to the front desk")+'</small></span><span class="pill rejected">Not added</span></li>')});
       $("hist").innerHTML=hist.join("")||'<li><span>Nothing yet. Add money to get started.</span></li>';
@@ -177,19 +184,31 @@ input:focus,select:focus,.chip:focus-visible,.btn:focus-visible{outline:2px soli
   [].forEach.call(document.querySelectorAll("#amts .chip"),function(c){c.onclick=function(){
     amount=Number(c.dataset.v);$("amt").value="";[].forEach.call(document.querySelectorAll("#amts .chip"),function(x){x.setAttribute("aria-pressed",x===c)})}});
   $("amt").oninput=function(){amount=Math.floor(Number($("amt").value)||0);[].forEach.call(document.querySelectorAll("#amts .chip"),function(x){x.setAttribute("aria-pressed","false")})};
-  [].forEach.call(document.querySelectorAll('input[name=m]'),function(r){r.onchange=function(){var bank=document.querySelector('input[name=m]:checked').value==="bank";$("utrRow").hidden=!bank;$("add").textContent=bank?"Send for confirmation":"Get my reference"}});
+  var cur=null;
+  function upiUrl(t){var pa=/^[\w.\-]+@[\w.\-]+$/.test(t.upi_id)?t.upi_id:encodeURIComponent(t.upi_id);return "upi://pay?pa="+pa+"&pn="+encodeURIComponent(t.payee_name)+"&am="+(t.amount_paise/100).toFixed(2)+"&cu=INR&tn="+encodeURIComponent("TCC wallet "+t.ref)}
+  function showUpi(t){cur=t;$("upi").hidden=false;$("upiAmt").textContent=rs(t.amount_paise);$("upiName").textContent=t.payee_name;$("upiRef").textContent=t.ref;$("upiId").textContent=t.upi_id;
+    var u=upiUrl(t);$("upiLink").href=u;$("utr").value="";
+    var draw=function(){try{var q=window.qrcode(0,"M");q.addData(u);q.make();$("upiQr").innerHTML=q.createSvgTag(5,8)}catch(e){$("upiQr").innerHTML=""}};
+    if(window.qrcode)draw();else{var sc=document.createElement("script");sc.src="/vendor/qrcode-2.0.4.js";sc.onload=draw;document.head.appendChild(sc)}}
   $("add").onclick=function(){
-    var m=document.querySelector('input[name=m]:checked').value,utr=($("utr").value||"").trim();
     if(!amount||amount<100){msg("tmsg","Choose an amount of ₹100 or more.");return}
-    if(m==="bank"&&utr.replace(/\s/g,"").length<10){msg("tmsg","Enter the UTR or reference number from your bank app.");return}
     var b=$("add");b.disabled=true;msg("tmsg","");
-    sb.rpc("request_wallet_topup",{p_amount:amount*100,p_method:m,p_utr:m==="bank"?utr:null}).then(function(r){b.disabled=false;
+    sb.rpc("request_wallet_topup",{p_amount:amount*100,p_method:"upi",p_utr:null}).then(function(r){b.disabled=false;
       if(r.error){msg("tmsg",clean(r.error));return}
-      $("utr").value="";
-      msg("tmsg",m==="bank"?"Sent. We'll add "+rs(r.data.amount_paise)+" once it shows in our bank statement.":"Show reference "+r.data.ref+" at the front desk and pay "+rs(r.data.amount_paise)+".",true);
-      load();
+      var cfg=(window.__wcfg||{});showUpi({id:r.data.id,ref:r.data.ref,amount_paise:r.data.amount_paise,upi_id:r.data.upi_id||cfg.upi_id,payee_name:r.data.payee_name||cfg.payee_name||"The Coworking Company"});load();
     });
   };
+  $("sent").onclick=function(){
+    if(!cur)return;var utr=($("utr").value||"").trim();
+    if(utr.replace(/\s/g,"").length<10){msg("tmsg","Enter the 12-digit UTR your UPI app shows after paying.");return}
+    var b=$("sent");b.disabled=true;
+    sb.rpc("report_wallet_topup",{p_topup:cur.id,p_utr:utr}).then(function(r){b.disabled=false;
+      if(r.error){msg("tmsg",clean(r.error));return}
+      $("upi").hidden=true;msg("tmsg","Sent. We'll add "+rs(r.data.amount_paise)+" once it shows in our bank statement.",true);cur=null;load();
+    });
+  };
+  $("plist").addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(!b)return;var t=JSON.parse(b.dataset.t);var cfg=window.__wcfg||{};
+    showUpi({id:t.id,ref:t.ref,amount_paise:t.amount_paise,upi_id:cfg.upi_id,payee_name:cfg.payee_name||"The Coworking Company"});$("upi").scrollIntoView({behavior:"smooth"})});
 
   // Day pass
   sb.from("site_settings").select("value").eq("key","day_pass").maybeSingle().then(function(r){
