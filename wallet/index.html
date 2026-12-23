@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TCC wallet · The Coworking Company</title>
+<meta name="description" content="Your TCC wallet: add money by bank transfer or at reception, then pay for BREAK orders, day passes and extra meeting-room hours.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thecoworkingcompany.in/wallet/">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@700&family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#EDEBDE;color:#123C51;font-family:'Familjen Grotesk',system-ui,sans-serif}
+a{color:#123C51}
+.wrap{max-width:680px;margin:0 auto;padding:28px 18px 64px;display:grid;gap:18px}
+.card{background:#F6F4EA;border:1px solid #D5D7CE;border-radius:20px;padding:26px}
+h1{font-family:'Darker Grotesque',sans-serif;font-size:44px;line-height:.95;margin:6px 0 8px}
+h2{font-size:19px;margin:0 0 12px}
+.k{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;color:#C7432C}
+.sub{margin:0;color:#4B6676;font-size:15px;line-height:1.5}
+.bal{font-family:'Darker Grotesque',sans-serif;font-size:64px;line-height:1;margin:10px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1.5px solid #123C51;background:transparent;border-radius:99px;padding:9px 16px;font:600 15px 'Familjen Grotesk';color:#123C51;cursor:pointer}
+.chip[aria-pressed="true"]{background:#123C51;color:#EDEBDE}
+label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;letter-spacing:.06em;color:#4B6676;margin-top:14px}
+input,select{border:1px solid #C9CCC0;background:#fff;border-radius:10px;padding:12px 14px;font:500 16px 'Familjen Grotesk',sans-serif;color:#123C51;width:100%}
+input:focus,select:focus,.chip:focus-visible,.btn:focus-visible{outline:2px solid #F5634A;outline-offset:2px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid #C9CCC0;background:#fff;border-radius:12px;padding:12px;margin-top:8px;cursor:pointer;font-size:15px;letter-spacing:0;color:#123C51;font-weight:500}
+.opt small{display:block;color:#4B6676;font-weight:400;font-size:13px;margin-top:2px}
+.opt input{width:auto;margin-top:3px;accent-color:#F5634A}
+.btn{display:block;width:100%;margin-top:16px;background:#F5634A;color:#1a1a1a;border:0;border-radius:99px;padding:15px;font:600 17px 'Familjen Grotesk';cursor:pointer;text-align:center;text-decoration:none}
+.btn.ghost{background:transparent;border:1.5px solid #123C51;color:#123C51}
+.btn[disabled]{opacity:.6;cursor:wait}
+.msg{margin:12px 0 0;font-size:14px}.msg.err{color:#B3261E}.msg.ok{color:#2F5D3A}
+.list{display:grid;gap:2px;margin:0;padding:0;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:13.5px}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #DDDFD5}
+.list .in{color:#2F5D3A}.list small{display:block;color:#4B6676;font-size:12px}
+.pill{font:600 11px 'Familjen Grotesk';letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#E4E1D2;color:#123C51;white-space:nowrap;align-self:center}
+.pill.paid{background:#D7E6D3;color:#2F5D3A}.pill.rejected{background:#F3D6D1;color:#B3261E}
+.pass{font-family:'IBM Plex Mono',monospace;font-size:34px;letter-spacing:.2em;margin:8px 0}
+.spend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.spend a{border:1px solid #C9CCC0;background:#fff;border-radius:14px;padding:14px;text-decoration:none;font-size:14px;font-weight:600}
+.spend a span{display:block;font-weight:400;color:#4B6676;font-size:12.5px;margin-top:4px}
+[hidden]{display:none!important}
+@media(max-width:560px){h1{font-size:38px}.bal{font-size:54px}.spend{grid-template-columns:1fr}}
+</style><link rel="stylesheet" href="/mobile.css?v=2"></head><body>
+<header style="border-bottom:1px solid #D5D7CE;background:#F6F4EA">
+  <div style="max-width:680px;margin:0 auto;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <a href="/" aria-label="The Coworking Company home" style="display:inline-flex"><img src="/assets/wordmark.png" alt="The Coworking Company" style="height:34px;width:auto"></a>
+    <span style="display:flex;gap:16px;align-items:center;font-size:14.5px">
+      <a href="/#break">BREΛK</a>
+      <a href="/app/#/sign-in">Member app</a>
+    </span>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section class="card" id="signin" hidden>
+    <p class="k">TCC WALLET</p>
+    <h1>Sign in to your wallet</h1>
+    <p class="sub">Use the email your company registered with us. We'll email you a 6-digit code.</p>
+    <label>WORK EMAIL<input type="email" id="em" autocomplete="email" placeholder="you@company.in"></label>
+    <label id="codeRow" hidden>6-DIGIT CODE<input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+    <button class="btn" id="go" type="button">Email me a code</button>
+    <p class="msg" id="smsg" role="alert"></p>
+  </section>
+
+  <section class="card" id="closed" hidden>
+    <p class="k">TCC WALLET</p>
+    <h1>Opening soon</h1>
+    <p class="sub">The TCC wallet isn't switched on yet. You can still order at BREΛK and pay at the counter, or book a day pass and pay at reception.</p>
+    <a class="btn ghost" href="/#break">Go to BREΛK</a>
+  </section>
+
+  <div id="app" hidden>
+    <section class="card">
+      <p class="k">TCC WALLET</p>
+      <div class="bal" id="bal">₹0</div>
+      <p class="sub" id="who"></p>
+      <div class="spend">
+        <a href="/#break">BREΛK orders<span>Pick "Pay from my TCC wallet" at checkout</span></a>
+        <a href="#daypass">Day passes<span>Book one below</span></a>
+        <a href="/app/#/book">Meeting rooms<span>Extra hours, in the member app</span></a>
+      </div>
+    </section>
+
+    <section class="card" id="topup">
+      <h2>Add money</h2>
+      <div class="row" id="amts" role="group" aria-label="Amount">
+        <button class="chip" type="button" data-v="500">₹500</button>
+        <button class="chip" type="button" data-v="1000">₹1,000</button>
+        <button class="chip" type="button" data-v="2000">₹2,000</button>
+        <button class="chip" type="button" data-v="5000">₹5,000</button>
+      </div>
+      <label>OR ANOTHER AMOUNT (₹)<input type="number" id="amt" inputmode="numeric" min="100" step="1" placeholder="e.g. 1500"></label>
+      <div role="radiogroup" aria-label="How you'll pay">
+        <label class="opt"><input type="radio" name="m" value="bank" checked><span>Bank transfer or UPI<small>Pay Astralis 755 Private Limited using the bank or UPI details on your TCC invoice (the front desk can share them too), then enter the UTR below.</small></span></label>
+        <label class="opt"><input type="radio" name="m" value="reception"><span>Pay at reception<small>Cash, UPI or card at the front desk. Show the reference we give you.</small></span></label>
+      </div>
+      <label id="utrRow">UTR OR BANK REFERENCE<input type="text" id="utr" autocomplete="off" placeholder="12-digit UTR from your bank app" maxlength="30"></label>
+      <button class="btn" id="add" type="button">Send for confirmation</button>
+      <p class="msg" id="tmsg" role="alert"></p>
+      <p class="sub" style="font-size:13px;margin-top:10px">The front desk checks every top-up against the bank statement or the money received, then adds it to your wallet. You'll get a notification in the app when it's added.</p>
+    </section>
+
+    <section class="card" id="pending" hidden>
+      <h2>Waiting to be confirmed</h2>
+      <ul class="list" id="plist"></ul>
+    </section>
+
+    <section class="card" id="daypass">
+      <h2>Day pass from your wallet</h2>
+      <p class="sub" id="dpinfo">Desk for the day, with one combo meal at BREΛK.</p>
+      <label>BRANCH<select id="dpb"></select></label>
+      <label>DATE<input type="date" id="dpd"></label>
+      <label>PEOPLE<select id="dpn"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <button class="btn" id="dpgo" type="button">Pay from wallet</button>
+      <p class="msg" id="dpmsg" role="alert"></p>
+      <div id="dpok" hidden><p class="sub">Your pass code. Show it at reception.</p><div class="pass" id="dpcode"></div></div>
+    </section>
+
+    <section class="card">
+      <h2>History</h2>
+      <ul class="list" id="hist"></ul>
+      <button class="btn ghost" id="out" type="button">Sign out</button>
+    </section>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>(function(){
+  var SB="https://kedmkbgizyepxwftahmk.supabase.co",KEY="sb_publishable_SAeCe3CFJGoPIVGhqoTHEA_dPAEMIOV";
+  var sb=window.supabase.createClient(SB,KEY,{auth:{persistSession:true,storageKey:"sb-kedmkbgizyepxwftahmk-auth-token"}});
+  var $=function(id){return document.getElementById(id)};
+  var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var rs=function(p){return "₹"+(p/100).toLocaleString("en-IN",{maximumFractionDigits:2})};
+  var when=function(t){return new Date(t).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})};
+  var BR={3:"Orange City Mall 1 · 4th floor",4:"Orange City Mall 1 · 6th floor",5:"Orange City Mall 1 · 8th floor",1:"Dharampeth",2:"Dev Nagar"};
+  var amount=0,email="";
+  function show(id){["signin","closed","app"].forEach(function(x){$(x).hidden=x!==id})}
+  function msg(id,t,ok){var e=$(id);e.textContent=t||"";e.className="msg"+(t?(ok?" ok":" err"):"")}
+  function clean(e){return String(e&&e.message||e||"Something went wrong. Try again.").replace(/^.*?ERROR:\s*/,"")}
+
+  function load(){
+    return sb.rpc("my_wallet").then(function(r){
+      if(r.error){if(/my_wallet|does not exist|schema cache/i.test(r.error.message)){show("closed");return}throw r.error}
+      var w=r.data||{};var cfg=w.config||{};
+      if(cfg.enabled===false){show("closed");return}
+      show("app");$("bal").textContent=rs(w.balance_paise||0);
+      var open=(w.topups||[]).filter(function(t){return t.status==="pending"||t.status==="reported"});
+      $("pending").hidden=!open.length;
+      $("plist").innerHTML=open.map(function(t){return '<li><span>'+rs(t.amount_paise)+'<small>'+(t.method==="bank"?"Bank transfer · UTR "+esc(t.utr):"Pay at reception · show "+esc(t.ref))+' · '+when(t.at)+'</small></span><span class="pill">'+(t.method==="bank"?"Checking":"Waiting")+'</span></li>'}).join("");
+      var hist=(w.ledger||[]).map(function(l){return '<li><span>'+esc(l.label)+'<small>'+when(l.at)+'</small></span><span class="'+(l.amount_paise>0?"in":"")+'">'+(l.amount_paise>0?"+":"−")+rs(Math.abs(l.amount_paise))+'</span></li>'});
+      (w.topups||[]).filter(function(t){return t.status==="rejected"}).forEach(function(t){hist.unshift('<li><span>Top-up not confirmed · '+rs(t.amount_paise)+'<small>'+esc(t.note||"Speak to the front desk")+'</small></span><span class="pill rejected">Not added</span></li>')});
+      $("hist").innerHTML=hist.join("")||'<li><span>Nothing yet. Add money to get started.</span></li>';
+    });
+  }
+  function start(){sb.auth.getSession().then(function(r){
+    if(!r.data.session){show("signin");return}
+    $("who").textContent="Signed in as "+r.data.session.user.email;
+    load().catch(function(e){show("app");msg("tmsg",clean(e))});
+  })}
+
+  // Sign in with an emailed code (members only)
+  $("go").onclick=function(){
+    var b=$("go");
+    if($("codeRow").hidden){
+      email=($("em").value||"").trim().toLowerCase();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg("smsg","Enter the email your company registered with us.");return}
+      b.disabled=true;sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:false}}).then(function(r){b.disabled=false;
+        if(r.error){msg("smsg",/signup|not allowed|not found/i.test(r.error.message)?"This email isn't registered as a TCC member.":r.error.message);return}
+        $("codeRow").hidden=false;b.textContent="Sign in";msg("smsg","We emailed a code to "+email+".",true);$("code").focus()});
+    }else{
+      var c=($("code").value||"").trim();if(!/^\d{6}$/.test(c)){msg("smsg","Enter the 6-digit code from the email.");return}
+      b.disabled=true;sb.auth.verifyOtp({email:email,token:c,type:"email"}).then(function(r){b.disabled=false;
+        if(r.error){msg("smsg","That code didn't work or has expired. Request a new one.");return}msg("smsg","");start()});
+    }
+  };
+
+  // Top up
+  [].forEach.call(document.querySelectorAll("#amts .chip"),function(c){c.onclick=function(){
+    amount=Number(c.dataset.v);$("amt").value="";[].forEach.call(document.querySelectorAll("#amts .chip"),function(x){x.setAttribute("aria-pressed",x===c)})}});
+  $("amt").oninput=function(){amount=Math.floor(Number($("amt").value)||0);[].forEach.call(document.querySelectorAll("#amts .chip"),function(x){x.setAttribute("aria-pressed","false")})};
+  [].forEach.call(document.querySelectorAll('input[name=m]'),function(r){r.onchange=function(){var bank=document.querySelector('input[name=m]:checked').value==="bank";$("utrRow").hidden=!bank;$("add").textContent=bank?"Send for confirmation":"Get my reference"}});
+  $("add").onclick=function(){
+    var m=document.querySelector('input[name=m]:checked').value,utr=($("utr").value||"").trim();
+    if(!amount||amount<100){msg("tmsg","Choose an amount of ₹100 or more.");return}
+    if(m==="bank"&&utr.replace(/\s/g,"").length<10){msg("tmsg","Enter the UTR or reference number from your bank app.");return}
+    var b=$("add");b.disabled=true;msg("tmsg","");
+    sb.rpc("request_wallet_topup",{p_amount:amount*100,p_method:m,p_utr:m==="bank"?utr:null}).then(function(r){b.disabled=false;
+      if(r.error){msg("tmsg",clean(r.error));return}
+      $("utr").value="";
+      msg("tmsg",m==="bank"?"Sent. We'll add "+rs(r.data.amount_paise)+" once it shows in our bank statement.":"Show reference "+r.data.ref+" at the front desk and pay "+rs(r.data.amount_paise)+".",true);
+      load();
+    });
+  };
+
+  // Day pass
+  sb.from("site_settings").select("value").eq("key","day_pass").maybeSingle().then(function(r){
+    var c=(r.data&&r.data.value)||{};var br=c.branches||[3,4,5];
+    $("dpb").innerHTML=br.map(function(b){return '<option value="'+b+'">'+esc(BR[b]||("Branch "+b))+'</option>'}).join("");
+    if(c.price_paise)$("dpinfo").textContent=rs(c.price_paise)+" a person"+(c.includes?" · "+c.includes:"")+(c.hours?" · "+c.hours:"");
+    $("dpgo").dataset.price=c.price_paise||0;
+  });
+  var t=new Date(Date.now()+5.5*3600e3);$("dpd").min=t.toISOString().slice(0,10);$("dpd").value=$("dpd").min;
+  $("dpgo").onclick=function(){
+    var b=$("dpgo");b.disabled=true;msg("dpmsg","");$("dpok").hidden=true;
+    sb.rpc("wallet_day_pass",{p_branch:Number($("dpb").value),p_day:$("dpd").value,p_people:Number($("dpn").value)}).then(function(r){b.disabled=false;
+      if(r.error){msg("dpmsg",clean(r.error));return}
+      $("dpcode").textContent=r.data.pass_code;$("dpok").hidden=false;msg("dpmsg","Booked. "+rs(r.data.amount_paise)+" paid from your wallet.",true);load();
+    });
+  };
+
+  $("out").onclick=function(){sb.auth.signOut().then(function(){location.reload()})};
+  start();
+})();</script>
+</body></html>

@@ -2660,7 +2660,7 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
   // BREAK ordering 2.0: favourites, order again, stamps, ready alert.
   // PETPOOJA_URL: leave "" until the owner confirms which ordering page to link.
   var PETPOOJA_URL="";
-  var favs=ls.get("tcc_break_favs")||[], loyal=null;
+  var favs=ls.get("tcc_break_favs")||[], loyal=null, wallet=null;
   function isFav(id){return favs.indexOf(id)>-1}
   function toggleFav(id){favs=isFav(id)?favs.filter(function(x){return x!==id}):[id].concat(favs).slice(0,12);ls.set("tcc_break_favs",favs)}
 
@@ -2752,7 +2752,9 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
       h+='<fieldset><legend>How you\'ll get it</legend>'+opt("mode","pickup","Pickup at the BREAK counter","We\'ll show you when it\'s ready")+opt("mode","desk","Bring it to my desk",member?"For members at Branch 3":"Members only: sign in first",!member)+'</fieldset>';
       if(S.mode==="desk"&&member)h+='<label class="f"><span>Desk or cabin</span><input type="text" id="bk-desk" value="'+esc(S.desk)+'" placeholder="e.g. C2 or Desk 14"></label>';
       var hasTab=member&&member.company_id;
+      var wl=wallet?(wallet.balance_paise>=L.total?"Balance "+rs(wallet.balance_paise):"Balance "+rs(wallet.balance_paise)+". Add money on your wallet page"):"";
       h+='<fieldset><legend>Payment</legend>'+opt("pay","counter","Pay at the counter","Cash, UPI or card when you collect")
+        +(wallet?opt("pay","wallet","Pay from my TCC wallet",wl,wallet.balance_paise<L.total):"")
         +opt("pay","tab","Add to my company tab",hasTab?"Billed on your company\'s monthly invoice":(member?"Your account isn\'t linked to a company":"Members: sign in to use your tab"),member&&!hasTab)+'</fieldset>';
       if(!member)h+='<label class="f"><span>Your name</span><input type="text" id="bk-name" autocomplete="name" value="'+esc(S.name)+'"></label><label class="f"><span>Mobile</span><input type="tel" id="bk-phone" autocomplete="tel" inputmode="tel" value="'+esc(S.phone)+'" placeholder="10-digit mobile"></label><label class="f"><span>Email (optional, for your receipt)</span><input type="email" id="bk-email" autocomplete="email" value="'+esc(S.email)+'"></label>';
       var label="Place order · "+rs(L.total);
@@ -2773,7 +2775,7 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
     for(var i=0;i<loyal.per_reward;i++)dots+='<i class="'+(i<n?"on":"")+'"></i>';
     return '<div class="stamps" aria-label="'+(loyal.rewards_ready?"Reward ready: "+esc(loyal.reward):n+" of "+loyal.per_reward+" BREAK stamps")+'"><span class="dots" aria-hidden="true">'+dots+'</span><span>'+(loyal.rewards_ready?"Reward ready: "+esc(loyal.reward)+". Show your pass at the counter.":(loyal.per_reward-n)+" more orders to "+esc(loyal.reward))+'</span></div>'}
   function memberLine(){
-    if(member)return '<div class="member"><span>Signed in as '+esc(member.name||member.email)+'</span><button type="button" class="linkbtn" id="bk-signout">Sign out</button></div>'+stampLine();
+    if(member)return '<div class="member"><span>Signed in as '+esc(member.name||member.email)+(wallet?' · <a href="/wallet/" style="color:#C4582B">Wallet '+rs(wallet.balance_paise)+'</a>':'')+'</span><button type="button" class="linkbtn" id="bk-signout">Sign out</button></div>'+stampLine();
     if(S.step==="signin"||S.step==="code")return "";
     return '<div class="member"><span>TCC member? Use your company tab or desk delivery.</span><button type="button" class="linkbtn" id="bk-signin">Sign in</button></div>';
   }
@@ -2808,11 +2810,13 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
     return window.__tccSbP.then(function(c){sb=c;return c});
   }
   function useSession(session){
-    if(!session){member=null;loyal=null;return Promise.resolve()}
+    if(!session){member=null;loyal=null;wallet=null;if(S.pay==="wallet")S.pay="counter";return Promise.resolve()}
     member={token:session.access_token,email:session.user.email};
     return api("/rest/v1/profiles?select=full_name,desk_label,company_id&id=eq."+session.user.id).then(function(r){
       var p=r[0]||{};member.name=p.full_name;member.company_id=p.company_id;if(p.desk_label&&!S.desk)S.desk=p.desk_label;if(p.company_id)S.pay="tab";
-      return api("/rest/v1/rpc/loyalty_status",{method:"POST",body:{}}).then(function(l){loyal=(l&&l[0])||null}).catch(function(){loyal=null});
+      return Promise.all([
+        api("/rest/v1/rpc/loyalty_status",{method:"POST",body:{}}).then(function(l){loyal=(l&&l[0])||null}).catch(function(){loyal=null}),
+        api("/rest/v1/rpc/my_wallet",{method:"POST",body:{}}).then(function(w){wallet=(w&&w.config&&w.config.enabled!==false)?w:null}).catch(function(){wallet=null})]);
     }).catch(function(){});
   }
   function sendCode(){
@@ -2845,7 +2849,10 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
     if(S.mode==="desk"&&!S.desk.trim()){S.msg="Tell us which desk or cabin to bring it to.";S.msgInfo=false;drawPanel();return}
     S.busy=true;S.msg="";drawPanel();
     var refresh=member&&sb?sb.auth.getSession().then(function(r){if(r.data.session)member.token=r.data.session.access_token}):Promise.resolve();
-    refresh.then(function(){return api("/functions/v1/break-checkout",{method:"POST",body:{
+    refresh.then(function(){
+      if(S.pay==="wallet"&&member)return api("/rest/v1/rpc/wallet_break_order",{method:"POST",body:{p_items:list,p_mode:S.mode,p_deliver_to:S.mode==="desk"?S.desk.trim():null,p_note:null,p_source:"web"}})
+        .then(function(r){if(wallet)wallet.balance_paise=r.balance_paise;return r});
+      return api("/functions/v1/break-checkout",{method:"POST",body:{
       items:list,mode:S.mode,deliver_to:S.mode==="desk"?S.desk.trim():null,payment:S.pay,source:"web",
       guest:member?{}:{name:S.name.trim(),phone:S.phone.replace(/[\s-]/g,""),email:S.email.trim()},
       return_url:location.origin+location.pathname}})})
@@ -2882,7 +2889,7 @@ html[data-dir="back"] .pane.enter{animation-name:paneInBack}
     var h='<h4>YOUR ORDER</h4><div class="track"><div class="st">'+esc(title)+'</div>';
     if(d.status!=="cancelled")h+='<ol>'+steps.map(function(s,i){return '<li class="'+(i<idx?"done":i===idx?"now":"")+'">'+s[1]+'</li>'}).join("")+'</ol>';
     h+='<div class="lines">'+(d.items||[]).map(function(i){return '<div class="line"><span>'+i.qty+' × '+esc(i.name)+'</span></div>'}).join("")+'</div>';
-    h+='<div class="total"><span>'+({tab:"On company tab",online:d.paid?"Paid":"Pay at counter",counter:"Pay at counter"}[d.payment_method])+'</span><span>'+rs(d.total_paise)+'</span></div>';
+    h+='<div class="total"><span>'+({tab:"On company tab",online:d.paid?"Paid":"Pay at counter",counter:"Pay at counter",wallet:"Paid from wallet"}[d.payment_method])+'</span><span>'+rs(d.total_paise)+'</span></div>';
     if(waitingPay&&S.payNote==="failed")h+='<p class="sub" style="color:#C4582B;margin:0">That payment didn\'t go through. Nothing was charged. Try again, or pay at the counter when you collect.</p>';
     if(waitingPay&&S.payNote==="pending")h+='<p class="sub" style="margin:0">Your bank is still confirming the payment. This updates on its own in a minute or two.</p>';
     if(waitingPay&&d.pay_url)h+='<a class="go" style="display:block;text-align:center;text-decoration:none" href="'+esc(d.pay_url)+'">'+(S.payNote==="failed"?"Try payment again":"Complete payment")+'</a>';
