@@ -1,0 +1,28 @@
+name: fetch-aab
+
+on:
+  push:
+    paths:
+      - '.github/workflows/fetch-aab.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the AAB from Expo
+        run: |
+          mkdir -p tmpdl
+          curl -fL --retry 3 -o tmpdl/tcc-1.3.0-build11.aab \
+            "https://expo.dev/artifacts/eas/NMOOFYhGPWszYZSGHS9KsloheS6vBBkwT00-c-lUfVs.aab"
+          ls -l tmpdl
+      - name: Commit it for a one-off upload
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -f tmpdl/tcc-1.3.0-build11.aab
+          git commit -m "temp: AAB 1.3.0 build 11 for Play Console upload"
+          git push
